@@ -1,0 +1,158 @@
+
+// Include theming for Angular Material with `mat.theme()`.
+// This Sass mixin will define CSS variables that are used for styling Angular Material
+// components according to the Material 3 design spec.
+// Learn more about theming and how to use it for your application's
+// custom components at https://material.angular.dev/guide/theming
+@use '@angular/material' as mat;
+
+html {
+  @include mat.theme((
+    color: (
+      primary: mat.$azure-palette,
+      tertiary: mat.$blue-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
+body {
+  // Default the application to a light color theme. This can be changed to
+  // `dark` to enable the dark color theme, or to `light dark` to defer to the
+  // user's system settings.
+  color-scheme: light;
+
+  // Set a default background, font and text colors for the application using
+  // Angular Material's system-level CSS variables. Learn more about these
+  // variables at https://material.angular.dev/guide/system-variables
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+
+  // Reset the user agent margin.
+  margin: 0;
+}
+:root {
+  --sge-brand: #283593;
+  --sge-brand-dark: #1a237e;
+  --sge-brand-contrast: #ffffff;
+  --sge-surface: #ffffff;
+  --sge-background: #f4f6fb;
+  --sge-border: #e1e5ef;
+  --sge-border-strong: #cbd2e1;
+  --sge-text: #1f2937;
+  --sge-text-muted: #667085;
+  --sge-hover: #edf1fa;
+  --sge-success: #237a43;
+  --sge-danger: #b42318;
+  --sge-warning: #b54708;
+  --sge-radius: 10px;
+  --sge-shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 4px 16px rgba(16, 24, 40, .04);
+}
+
+html, body {
+  height: 100%;
+  background: var(--sge-background);
+  color: var(--sge-text);
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button, input, textarea, mat-select {
+  font-family: inherit;
+}
+
+.mat-mdc-form-field {
+  --mdc-outlined-text-field-outline-color: var(--sge-border-strong);
+  --mdc-outlined-text-field-hover-outline-color: #aab3c7;
+  --mdc-outlined-text-field-focus-outline-color: var(--sge-brand);
+  --mdc-outlined-text-field-container-shape: 8px;
+}
+
+.mat-mdc-table {
+  --mat-table-row-item-outline-color: #edf0f5;
+}
+
+.mat-mdc-paginator {
+  border-top: 1px solid var(--sge-border);
+  background: var(--sge-surface);
+}
+
+.mat-mdc-card,
+.sge-surface {
+  border: 1px solid var(--sge-border);
+  border-radius: var(--sge-radius);
+  box-shadow: var(--sge-shadow);
+  background: var(--sge-surface);
+}
+
+.sge-btn-brand.mat-mdc-unelevated-button {
+  --mdc-filled-button-container-color: var(--sge-brand);
+  --mdc-filled-button-label-text-color: #fff;
+}
+
+.sge-btn-brand-contrast.mat-mdc-unelevated-button {
+  --mdc-filled-button-container-color: #fff;
+  --mdc-filled-button-label-text-color: var(--sge-brand-dark);
+}
+
+.pedido-confirmacao-toast-panel {
+  width: min(520px, calc(100vw - 32px)) !important;
+  max-width: min(520px, calc(100vw - 32px)) !important;
+}
+
+.cdk-global-overlay-wrapper:has(.pedido-confirmacao-toast-panel) {
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.pedido-confirmacao-toast-panel .mdc-snackbar__surface {
+  overflow: hidden;
+  padding: 0 !important;
+  border: 1px solid var(--sge-border);
+  border-radius: 14px !important;
+  background: var(--sge-surface) !important;
+  color: var(--sge-text) !important;
+  box-shadow: 0 12px 32px rgba(16, 24, 40, .18);
+}
+
+.pedido-confirmacao-toast-panel .mat-mdc-snack-bar-label {
+  padding: 0 !important;
+}
+
+.menu__acc {
+  --mat-expansion-container-background-color: transparent;
+  --mat-expansion-container-text-color: #ffffff;
+  --mat-expansion-header-text-color: #ffffff;
+  --mat-expansion-header-indicator-color: #ffffff;
+
+  .mat-expansion-panel {
+    box-shadow: none;
+    border-radius: 0;
+  }
+
+  .mat-expansion-panel-header {
+    padding: 0 1rem;
+    height: 46px;
+  }
+
+  .mat-expansion-panel-body {
+    padding: 0 0 0.5rem;
+  }
+
+  mat-panel-title {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    opacity: 0.85;
+    text-transform: uppercase;
+  }
+}

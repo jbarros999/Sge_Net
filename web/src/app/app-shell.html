@@ -1,0 +1,51 @@
+<mat-toolbar class="topbar">
+  <button mat-icon-button (click)="alternarMenu()" aria-label="Abrir/fechar menu">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <img class="topbar__logo" src="/logo-sge.png" alt="SGe — Sistema de Gerenciamento Eletrônico" />
+  <span class="topbar__marca">{{ titulo }}</span>
+  <span class="topbar__sep"></span>
+  @if (usuario(); as u) {
+    <span class="topbar__user"><mat-icon>person</mat-icon> {{ u.login }}</span>
+  }
+  <a mat-icon-button routerLink="/minha-conta/senha" aria-label="Alterar senha" matTooltip="Alterar senha">
+    <mat-icon>key</mat-icon>
+  </a>
+  <button mat-icon-button (click)="logout()" aria-label="Sair" matTooltip="Sair">
+    <mat-icon>logout</mat-icon>
+  </button>
+</mat-toolbar>
+
+<mat-sidenav-container class="layout">
+  <mat-sidenav class="menu" mode="side" [opened]="menuAberto()">
+    <mat-nav-list class="menu__home">
+      <a mat-list-item routerLink="/dashboard" routerLinkActive="menu__item--ativo">
+        <mat-icon matListItemIcon>dashboard</mat-icon>
+        <span matListItemTitle>Área de Trabalho</span>
+      </a>
+    </mat-nav-list>
+    <mat-accordion class="menu__acc" multi>
+      @for (grupo of grupos(); track grupo.titulo) {
+        <mat-expansion-panel class="menu__panel" [expanded]="true">
+          <mat-expansion-panel-header>
+            <mat-panel-title>{{ grupo.titulo }}</mat-panel-title>
+          </mat-expansion-panel-header>
+          <mat-nav-list>
+            @for (item of grupo.itens; track item.rota) {
+              <a mat-list-item [routerLink]="item.rota" routerLinkActive="menu__item--ativo">
+                <mat-icon matListItemIcon>{{ item.icone }}</mat-icon>
+                <span matListItemTitle>{{ item.rotulo }}</span>
+              </a>
+            }
+          </mat-nav-list>
+        </mat-expansion-panel>
+      }
+    </mat-accordion>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <main class="conteudo">
+      <router-outlet />
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

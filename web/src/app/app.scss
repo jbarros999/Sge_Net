@@ -1,0 +1,91 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.topbar {
+  flex: 0 0 auto;
+  z-index: 10;
+  background: var(--sge-brand-dark);
+  color: var(--sge-brand-contrast);
+  gap: 0.6rem;
+  height: 64px;
+  box-shadow: 0 1px 4px rgba(16, 24, 40, 0.14);
+
+  &__logo {
+    width: 112px;
+    height: 56px;
+    display: block;
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    padding: 2px;
+    border-radius: 4px;
+    background: #fff;
+    object-fit: contain;
+  }
+
+  &__marca {
+    font-weight: 600;
+    font-size: 1.05rem;
+    letter-spacing: 0.5px;
+  }
+
+  &__sep {
+    flex: 1 1 auto;
+  }
+
+  &__user {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.9rem;
+    opacity: 0.9;
+    margin-right: 0.25rem;
+
+    mat-icon {
+      width: 18px;
+      height: 18px;
+      font-size: 18px;
+    }
+  }
+}
+
+.layout {
+  flex: 1 1 auto;
+  min-height: 0;
+  background: transparent;
+}
+
+.menu {
+  width: 248px;
+  background: var(--sge-brand-dark);
+  color: var(--sge-brand-contrast);
+  border-right: none;
+
+  --mat-list-list-item-label-text-color: #fff;
+  --mat-list-list-item-leading-icon-color: #fff;
+  --mat-list-list-item-hover-label-text-color: #fff;
+  --mat-list-list-item-focus-label-text-color: #fff;
+
+  &__secao {
+    padding: 1rem 1rem 0.25rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.6px;
+    opacity: 0.65;
+    text-transform: uppercase;
+  }
+
+  &__item--ativo {
+    background: rgba(255, 255, 255, 0.18);
+    box-shadow: inset 3px 0 0 #ffffff;
+  }
+}
+
+.conteudo {
+  padding: 1.25rem 1.5rem 2rem;
+  max-width: 1320px;
+  width: 100%;
+  margin: 0 auto;
+}

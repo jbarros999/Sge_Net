@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SGe.Net.Api/SGe.Net.Api.csproj" />
+    <Project Path="src/SGe.Net.Application/SGe.Net.Application.csproj" />
+    <Project Path="src/SGe.Net.Domain/SGe.Net.Domain.csproj" />
+    <Project Path="src/SGe.Net.Infrastructure/SGe.Net.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SGe.Net.Domain.Tests/SGe.Net.Domain.Tests.csproj" />
+    <Project Path="tests/SGe.Net.Infrastructure.Tests/SGe.Net.Infrastructure.Tests.csproj" />
+  </Folder>
+</Solution>

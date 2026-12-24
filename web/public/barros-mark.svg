@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Barros Sistemas Digitais</title>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#283593"/>
+  <path
+    d="M19 14v36m0-36h15c7 0 11 4 11 10s-4 10-11 10H19m15 0c8 0 12 4 12 9s-4 7-12 7H19"
+    fill="none"
+    stroke="#fff"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="6"
+  />
+  <rect x="48" y="12" width="7" height="7" rx="2" fill="#4dd0c5"/>
+</svg>
