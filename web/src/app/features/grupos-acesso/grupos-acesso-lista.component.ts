@@ -57,14 +57,14 @@ import { SgePageHeaderComponent } from '../../shared/sge-page-header/sge-page-he
   `,
   styles: [`
     .ga { display: flex; flex-direction: column; gap: 1.2rem; padding: 1rem 0; }
-    .ga__area h3 { margin: 0 0 .4rem; color: var(--sge-brand, #283593); font-size: 1rem; }
+    .ga__area h3 { margin: 0 0 .4rem; color: var(--sge-brand); font-size: 1rem; }
     .ga__tab { width: 100%; border-collapse: collapse; font-size: .9rem; background: #fff; }
-    .ga__tab th { text-align: left; background: #eef0f8; font-weight: 600; padding: 2px 12px; height: 34px; }
+    .ga__tab th { text-align: left; background: var(--sge-table-head); font-weight: 600; padding: 2px 12px; height: 34px; }
     .ga__tab th.n, .ga__tab td.n { text-align: right; width: 90px; }
     .ordem-status { border: 0; padding: 0; background: none; color: inherit; font: inherit; font-weight: inherit; cursor: pointer; }
-    .ga__tab td { padding: 4px 12px; height: 36px; border-bottom: 1px solid #edeef3; cursor: pointer; }
-    .ga__tab tbody tr:nth-child(even) { background: #f6f7fb; }
-    .ga__tab tbody tr:hover { background: #e8eaf6; }
+    .ga__tab td { padding: 4px 12px; height: 36px; border-bottom: 1px solid var(--sge-border-subtle); cursor: pointer; }
+    .ga__tab tbody tr:nth-child(even) { background: var(--sge-zebra); }
+    .ga__tab tbody tr:hover { background: var(--sge-brand-soft); }
     .ga__tab tr.inativo td { color: #999; }
     .ga__tab td.desc { color: #666; }
     .ga__tab td.acoes { text-align: right; white-space: nowrap; cursor: default; }

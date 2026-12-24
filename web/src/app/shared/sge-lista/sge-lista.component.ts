@@ -33,7 +33,7 @@ import { ColunaLista, ListaConfig, TipoColuna } from './sge-lista.types';
   template: `
     <sge-page-header [titulo]="config().titulo" [icone]="config().icone ?? ''">
       @if (config().aoNovo) {
-        <button mat-flat-button class="sge-btn-brand-contrast" (click)="config().aoNovo!()">
+        <button mat-flat-button class="sge-btn-brand" (click)="config().aoNovo!()">
           <mat-icon>add</mat-icon> Novo
         </button>
       }
@@ -51,6 +51,9 @@ import { ColunaLista, ListaConfig, TipoColuna } from './sge-lista.types';
             </button>
           }
         </mat-form-field>
+        @if (!carregando()) {
+          <span class="sge-lista__total">{{ total() }} {{ total() === 1 ? 'registro' : 'registros' }}</span>
+        }
         @if (config().selecao; as sel) {
           <button mat-flat-button class="sge-btn-brand" [disabled]="selecionados().size === 0 || carregando()"
                   (click)="executarSelecao()">
@@ -59,14 +62,14 @@ import { ColunaLista, ListaConfig, TipoColuna } from './sge-lista.types';
         }
         <span class="sge-lista__sep"></span>
         @if (config().comFiltroColuna && temFiltroAtivo()) {
-          <button mat-stroked-button (click)="limparFiltros()">
+          <button mat-button class="sge-lista__util" (click)="limparFiltros()">
             <mat-icon>filter_alt_off</mat-icon> Limpar filtros
           </button>
         }
-        <button mat-stroked-button matTooltip="Exportar CSV (Excel)" (click)="exportarCsv()">
+        <button mat-button class="sge-lista__util" matTooltip="Exportar CSV (Excel)" (click)="exportarCsv()">
           <mat-icon>download</mat-icon> CSV
         </button>
-        <button mat-stroked-button matTooltip="Imprimir / PDF" (click)="imprimir()">
+        <button mat-button class="sge-lista__util" matTooltip="Imprimir / PDF" (click)="imprimir()">
           <mat-icon>print</mat-icon> Imprimir
         </button>
       </header>
@@ -85,7 +88,13 @@ import { ColunaLista, ListaConfig, TipoColuna } from './sge-lista.types';
                 {{ col.titulo }}
               </th>
               <td mat-cell *matCellDef="let row" [class.num]="alinhaDireita(col)">
-                {{ formatar(row[col.campo], col.tipo) }}
+                @if (ehStatus(col) && row[col.campo]) {
+                  <span class="sge-badge" [class]="classeStatus(row[col.campo])">
+                    {{ formatar(row[col.campo], col.tipo) }}
+                  </span>
+                } @else {
+                  {{ formatar(row[col.campo], col.tipo) }}
+                }
               </td>
             </ng-container>
           }
@@ -145,7 +154,6 @@ import { ColunaLista, ListaConfig, TipoColuna } from './sge-lista.types';
           <tr mat-row *matRowDef="let row; columns: colunasExibidas()"
               class="sge-lista__linha"
               [class.sge-lista__linha--riscada]="row['riscado']"
-              [style.color]="corLinha(row)"
               (click)="selecionar(row)"></tr>
         </table>
 
@@ -169,32 +177,30 @@ import { ColunaLista, ListaConfig, TipoColuna } from './sge-lista.types';
     .sge-lista__sep { flex: 1 1 auto; }
     .sge-lista__titulo { margin: 0; font-weight: 500; }
     .sge-lista__busca { width: min(360px, 100%); }
-    .sge-lista__tabela { position: relative; overflow: auto; border: 1px solid var(--sge-border); border-radius: var(--sge-radius); box-shadow: var(--sge-shadow); }
+    .sge-lista__total { font-size: .8rem; font-weight: 500; color: var(--sge-text-muted); font-variant-numeric: tabular-nums; padding-left: .25rem; }
+    .sge-lista__util { color: var(--sge-text-secondary); }
+    .sge-lista__tabela { position: relative; overflow: auto; background: var(--sge-surface); border: 1px solid var(--sge-border); border-radius: var(--sge-radius); box-shadow: var(--sge-shadow); }
     table { width: 100%; }
 
-    /* === Densidade estilo DataTables: linhas compactas, zebra, cabeçalho destacado === */
-    .mat-mdc-header-row { min-height: 40px; height: 40px; background: #f7f8fb; }
-    .mat-mdc-row { min-height: 36px; height: 36px; }
-    .mat-mdc-header-cell, .mat-mdc-cell { padding: 4px 12px; font-size: .85rem; border-bottom-color: #edf0f5; }
-    .mat-mdc-header-cell { font-weight: 650; color: #475467; }
-    /* Zebra (linhas pares) + hover destacado */
-    .sge-lista__linha:nth-child(even) { background: #fafbfc; }
-    .sge-lista__linha { cursor: pointer; }
+    /* === Densidade estilo DataTables: linhas compactas, zebra sutil, cabeçalho limpo === */
+    .mat-mdc-header-row { min-height: 38px; height: 38px; background: var(--sge-table-head); }
+    .mat-mdc-row { min-height: 38px; height: 38px; }
+    .mat-mdc-header-cell, .mat-mdc-cell { padding: 4px 12px; font-size: .84rem; border-bottom-color: var(--sge-border-subtle); }
+    .mat-mdc-header-cell { font-size: .74rem; font-weight: 600; letter-spacing: .02em; color: var(--sge-text-secondary); }
+    .sge-lista__linha:nth-child(even) { background: var(--sge-zebra); }
+    .sge-lista__linha { cursor: pointer; transition: background-color 120ms ease; }
     .sge-lista__linha:hover { background: var(--sge-hover); }
-    /* Formatação dirigida por status (padrão do SGe): inativo = riscado. */
-    .sge-lista__linha--riscada td { text-decoration: line-through; opacity: .6; }
-    .num { text-align: right; }
+    .sge-lista__linha--riscada td { text-decoration: line-through; opacity: .55; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
     td.num, th.num { padding-right: 1.5rem; }
-    /* Botão de ação compacto p/ não inflar a altura da linha */
     .sel-col { width: 44px; text-align: center; padding: 0 4px; }
     .acoes-col { width: 48px; text-align: center; padding: 0 4px; }
     .acoes-col .mat-mdc-icon-button { width: 32px; height: 32px; padding: 4px; --mdc-icon-button-state-layer-size: 32px; }
-    .acoes-col .mat-mdc-icon-button .mat-icon { font-size: 20px; width: 20px; height: 20px; }
-    /* Linha de filtro por coluna (FilterBar) */
+    .acoes-col .mat-mdc-icon-button .mat-icon { font-size: 19px; width: 19px; height: 19px; }
     .sge-lista__filtro-cell { padding: 2px 8px 6px; vertical-align: top; }
-    .sge-lista__filtro { width: 100%; font-size: .85rem; }
-    .sge-lista__filtro-row th { border-bottom: 2px solid rgba(0,0,0,.08); }
-    .sge-lista__vazio { padding: 2rem; text-align: center; color: rgba(0,0,0,.54); }
+    .sge-lista__filtro { width: 100%; font-size: .83rem; }
+    .sge-lista__filtro-row th { border-bottom: 1px solid var(--sge-border); }
+    .sge-lista__vazio { padding: 2rem; text-align: center; color: var(--sge-text-muted); }
     mat-progress-bar { position: absolute; top: 0; left: 0; right: 0; z-index: 1; }
   `],
 })
@@ -467,6 +473,22 @@ export class SgeListaComponent implements OnInit {
       const w = window.open('', '_blank');
       if (w) { w.document.write(html); w.document.close(); }
     });
+  }
+
+  ehStatus(col: ColunaLista<unknown>): boolean {
+    return col.campo === 'statusDescricao' || col.chaveOrdenacao === 'status';
+  }
+
+  classeStatus(valor: unknown): string {
+    const s = String(valor ?? '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase();
+    if (/ativo|quitad|baixad|faturad|confirmad|aprovad|recebid|pago/.test(s)) return 'sge-badge--ativo';
+    if (/cancelad|excluid|protest|inadimpl|estorn|recusad|rejeit|bloque/.test(s)) return 'sge-badge--cancelado';
+    if (/pendent|abert|parcial|aguard|rascunh|restric/.test(s)) return 'sge-badge--pendente';
+    if (/inativ|suspens|ferias|licenc/.test(s)) return 'sge-badge--inativo';
+    return 'sge-badge--info';
   }
 
   alinhaDireita(col: ColunaLista<unknown>): boolean {

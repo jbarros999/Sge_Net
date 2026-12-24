@@ -48,4 +48,8 @@ public sealed class Produto
     public decimal MargemValorAgregado { get; init; }  // IVA/MVA para ST
     public decimal AliquotaIcmsSt { get; init; }
     public decimal PercentualReducaoSt { get; init; }
+
+    //Matéria Prima
+    public bool EhProdutoAcabado { get; init; }
+    public bool EhMateriaPrima { get; init; }
 }

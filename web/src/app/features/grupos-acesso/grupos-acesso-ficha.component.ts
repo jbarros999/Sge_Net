@@ -105,12 +105,12 @@ interface TelaUI extends Omit<TelaGrade, 'rotinas'> { rotinas: RotinaUI[]; }
     .gf__cab { display: flex; gap: 1rem; flex-wrap: wrap; }
     .gf__cab mat-form-field { width: 240px; }
     .gf__cab .gf__desc { flex: 1; min-width: 280px; }
-    .gf__massa { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; background: #eef0f8; padding: .5rem .8rem; border-radius: 8px; }
+    .gf__massa { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; background: var(--sge-table-head); padding: .5rem .8rem; border-radius: 8px; }
     .gf__massa span { font-weight: 600; color: #455; margin-right: .3rem; }
-    .gf__tela h3 { margin: 0 0 .3rem; color: var(--sge-brand, #283593); font-size: .95rem; }
+    .gf__tela h3 { margin: 0 0 .3rem; color: var(--sge-brand); font-size: .95rem; }
     .gf__tab { width: 100%; border-collapse: collapse; font-size: .88rem; background: #fff; }
-    .gf__tab th { text-align: left; background: #eef0f8; font-weight: 600; padding: 2px 12px; height: 32px; }
-    .gf__tab td { padding: 4px 12px; border-bottom: 1px solid #edeef3; vertical-align: middle; }
+    .gf__tab th { text-align: left; background: var(--sge-table-head); font-weight: 600; padding: 2px 12px; height: 32px; }
+    .gf__tab td { padding: 4px 12px; border-bottom: 1px solid var(--sge-border-subtle); vertical-align: middle; }
     .gf__tab td.rot { min-width: 200px; }
     .gf__tab td.cks { display: flex; gap: .8rem; flex-wrap: wrap; align-items: center; }
     .gf__tab .resumo { color: #777; font-size: .82rem; }

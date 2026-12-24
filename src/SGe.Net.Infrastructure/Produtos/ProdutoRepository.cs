@@ -41,7 +41,10 @@ public sealed class ProdutoRepository(string connectionString) : IProdutoReposit
         CAST(IPIIncidencia  AS DECIMAL(7,2))   AS IpiIncidencia,
         CAST(MargemValorAgregado AS DECIMAL(12,2)) AS MargemValorAgregado,
         CAST(AliqICMSST     AS DECIMAL(12,3))  AS AliquotaIcmsSt,
-        CAST(PercReducaoST  AS DECIMAL(12,3))  AS PercentualReducaoSt
+        CAST(PercReducaoST  AS DECIMAL(12,3))  AS PercentualReducaoSt,
+        EhMateriaPrima                         AS EhMateriaPrima,
+        EhProdutoAcabado                       AS EhProdutoAcabado
+        
         """;
 
     // Whitelist de ordenação: chave da API -> coluna real.
@@ -103,6 +106,7 @@ public sealed class ProdutoRepository(string connectionString) : IProdutoReposit
         const string sql = """
             SELECT p.idProduto AS Id, COALESCE(p.CODIGO,'') AS Codigo, COALESCE(p.DESCRESTOQUE,'') AS Descricao,
                    p.idUnidVolume AS IdUnidade, COALESCE(u.Sigla,'') AS Unidade,
+                   p.EhProdutoAcabado AS EhProdutoAcabado, p.EhMateriaPrima AS EhMateriaPrima,
                    CAST(p.PrecoVenda AS DECIMAL(12,3)) AS PrecoVenda, p.idSitTrib AS IdSitTrib,
                    CAST(p.ICMSAliquota AS DECIMAL(7,2)) AS IcmsAliquota, CAST(p.ICMSIncidencia AS DECIMAL(7,2)) AS IcmsIncidencia,
                    CAST(p.MargemValorAgregado AS DECIMAL(12,2)) AS Iva,
@@ -186,7 +190,7 @@ public sealed class ProdutoRepository(string connectionString) : IProdutoReposit
           EstMinimo, EstMaximo, EstMedio, ICMSAliquota, ICMSIncidencia, IPIAliquota, IPIIncidencia,
           QuantEmbal, PesoBruto, PesoLiquido, QuantVolume, Largura, Altura, Comprimento, DataCadastro, NCM,
           idModBCST, MargemValorAgregado, AliqICMSST, PercReducaoST, ValorAgregado,
-          IncidenciaPIS, AliquotaPIS, IncidenciaCOFINS, AliquotaCOFINS )
+          IncidenciaPIS, AliquotaPIS, IncidenciaCOFINS, AliquotaCOFINS, EhProdutoAcabado, EhMateriaPrima )
         VALUES
         ( @IdStatus, @IdCategoria, 0, 0, @IdSituacaoTributaria, @IdUnidadeEmbalagem, @IdUnidadeVolume, UUID(),
           @IdSituacaoPis, @IdSituacaoCofins, @IdSituacaoIpi, @Codigo, @DescricaoEstoque, @DescricaoNotaFiscal, @CodigoBarras, @CodigoFiscal, @Observacao,
@@ -194,7 +198,7 @@ public sealed class ProdutoRepository(string connectionString) : IProdutoReposit
           @EstoqueMinimo, @EstoqueMaximo, @EstoqueMedio, @IcmsAliquota, @IcmsIncidencia, @IpiAliquota, @IpiIncidencia,
           @QuantidadeEmbalagem, @PesoBruto, @PesoLiquido, @QuantidadeVolume, @Largura, @Altura, @Comprimento, @dataCadastro, @Ncm,
           @IdModalidadeBcSt, @MargemValorAgregado, @AliquotaIcmsSt, @PercentualReducaoSt, @ValorAgregado,
-          @IncidenciaPis, @AliquotaPis, @IncidenciaCofins, @AliquotaCofins );
+          @IncidenciaPis, @AliquotaPis, @IncidenciaCofins, @AliquotaCofins, @EhProdutoAcabado, @EhMateriaPrima );
         SELECT LAST_INSERT_ID();
         """;
 
@@ -215,7 +219,8 @@ public sealed class ProdutoRepository(string connectionString) : IProdutoReposit
           idModBCST = @IdModalidadeBcSt, MargemValorAgregado = @MargemValorAgregado, AliqICMSST = @AliquotaIcmsSt,
           PercReducaoST = @PercentualReducaoSt, ValorAgregado = @ValorAgregado,
           IncidenciaPIS = @IncidenciaPis, AliquotaPIS = @AliquotaPis, IncidenciaCOFINS = @IncidenciaCofins, AliquotaCOFINS = @AliquotaCofins,
-          DataAtualizacao = @dataAtualizacao{0}
+          DataAtualizacao = @dataAtualizacao{0},
+          EhProdutoAcabado = @EhProdutoAcabado, EhMateriaPrima = @EhMateriaPrima
         WHERE idProduto = @id
         """;
 

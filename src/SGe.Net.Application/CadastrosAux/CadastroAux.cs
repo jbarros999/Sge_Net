@@ -16,7 +16,8 @@ public sealed record CadastroAuxMeta(
     IReadOnlyList<CadastroAuxColuna> Colunas,
     IReadOnlyList<string> BuscaColunas,
     string OrdemColuna,
-    bool TemGuid = false);
+    bool TemGuid = false,
+    bool TemDataCriacao = false);
 
 /// <summary>Registro central dos cadastros auxiliares genéricos (espelha o CADASTROS do front).</summary>
 public static class CadastrosAuxRegistry
@@ -92,7 +93,7 @@ public static class CadastrosAuxRegistry
             ["plano-contas"] = new("plano-contas", "cad_contas", "idConta",
                 [new("Codigo", "codigo"), new("Descricao", "descricao"), new("idNatureza", "idNatureza"),
                  new("idCategoria", "idCategoria"), new("idStatus", "idStatus"), new("SaldoInicial", "saldoInicial")],
-                ["Codigo", "Descricao"], "Codigo", TemGuid: true),
+                ["Codigo", "Descricao"], "Codigo", TemGuid: true, TemDataCriacao: true),
 
             ["transacoes-contabeis"] = new("transacoes-contabeis", "cad_transcontabil", "idTransContabil",
                 [new("Codigo", "codigo"), new("Descricao", "descricao"), new("idContaDeb", "idContaDeb"),
@@ -113,4 +114,5 @@ public interface ICadastroAuxRepository
     Task<Dictionary<string, object?>?> ObterAsync(CadastroAuxMeta meta, long id, CancellationToken ct = default);
     Task<long> CriarAsync(CadastroAuxMeta meta, IReadOnlyDictionary<string, object?> valores, CancellationToken ct = default);
     Task<bool> AtualizarAsync(CadastroAuxMeta meta, long id, IReadOnlyDictionary<string, object?> valores, CancellationToken ct = default);
+    Task<IReadOnlyList<string>> ValidarAsync(CadastroAuxMeta meta, long? id, IReadOnlyDictionary<string, object?> valores, CancellationToken ct = default);
 }

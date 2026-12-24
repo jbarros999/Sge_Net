@@ -29,7 +29,7 @@ const ROTINA_USUARIO = 48;
 export class UsuariosListaComponent {
   private readonly usuarios = inject(UsuariosService);
   private readonly router = inject(Router);
-  private readonly auth = inject(AuthService);
+  readonly auth = inject(AuthService);
 
   readonly config: ListaConfig<UsuarioListItem> = {
     titulo: 'Usuários',

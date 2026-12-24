@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -7,7 +7,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
-import { MatSelectModule } from '@angular/material/select';
+import { SgeSelectBuscaComponent } from '../../shared/sge-select-busca/sge-select-busca.component';
 import { AuthService, EmpresaLoginOpcao } from '../../core/auth.service';
 import { EmpresasService } from '../../core/empresas.service';
 
@@ -20,7 +20,7 @@ import { EmpresasService } from '../../core/empresas.service';
     MatButtonModule,
     MatIconModule,
     MatProgressBarModule,
-    MatSelectModule,
+    SgeSelectBuscaComponent,
   ],
   template: `
     <div class="login">
@@ -38,15 +38,13 @@ import { EmpresasService } from '../../core/empresas.service';
           <mat-progress-bar mode="indeterminate" />
         }
 
-        <mat-form-field appearance="outline">
-          <mat-label>Empresa</mat-label>
-          <mat-icon matPrefix>business</mat-icon>
-          <mat-select formControlName="idEmpresa">
-            @for (empresa of empresas(); track empresa.id) {
-              <mat-option [value]="empresa.id">{{ empresa.razaoSocial }}</mat-option>
-            }
-          </mat-select>
-        </mat-form-field>
+        <sge-select-busca formControlName="idEmpresa"
+                          rotulo="Empresa"
+                          prefixIcon="business"
+                          valorVazio=""
+                          [permitirLimpar]="false"
+                          subscriptSizing="dynamic"
+                          [opcoes]="empresasOpcoes()" />
 
         <mat-form-field appearance="outline">
           <mat-label>Usuário</mat-label>
@@ -137,6 +135,8 @@ export class LoginComponent {
   readonly carregando = signal(false);
   readonly erro = signal('');
   readonly empresas = signal<EmpresaLoginOpcao[]>([]);
+  readonly empresasOpcoes = computed(() =>
+    this.empresas().map((e) => ({ id: e.id, descricao: e.razaoSocial })));
 
   readonly form = this.fb.nonNullable.group({
     idEmpresa: ['', Validators.required],

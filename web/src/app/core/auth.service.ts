@@ -51,7 +51,7 @@ export class AuthService {
 
   private readonly _token = signal<string | null>(localStorage.getItem(CHAVE_TOKEN));
   private readonly _usuario = signal<Usuario | null>(null);
-  private readonly _acessoTotal = signal(false);
+  readonly _acessoTotal = signal(false);
   private readonly _permissoes = signal<Map<number, Permissao>>(new Map());
 
   readonly usuario = this._usuario.asReadonly();

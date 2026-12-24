@@ -6,9 +6,9 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
-import { MatSelectModule } from '@angular/material/select';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { SgeSelectBuscaComponent } from '../sge-select-busca/sge-select-busca.component';
 import { SgeEnterNextDirective } from './sge-enter-next.directive';
 import { SgeDecimalInputDirective } from '../sge-decimal-input.directive';
 import { CampoFicha, FichaConfig, TipoCampo } from './sge-ficha.types';
@@ -21,8 +21,9 @@ import { CampoFicha, FichaConfig, TipoCampo } from './sge-ficha.types';
 @Component({
   selector: 'sge-ficha',
   imports: [
-    ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatCheckboxModule,
+    ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatCheckboxModule,
     MatButtonModule, MatIconModule, MatTooltipModule, SgeEnterNextDirective, SgeDecimalInputDirective,
+    SgeSelectBuscaComponent,
   ],
   template: `
     @if (erros().length) {
@@ -39,19 +40,18 @@ import { CampoFicha, FichaConfig, TipoCampo } from './sge-ficha.types';
         @if (campo.tipo === 'booleano') {
           <mat-checkbox class="sge-ficha__check" [formControlName]="campo.campo"
               [style.grid-column]="'span ' + (campo.largura ?? 1)">{{ campo.rotulo }}</mat-checkbox>
+        } @else if (campo.tipo === 'select') {
+          <sge-select-busca [formControlName]="campo.campo"
+                            [rotulo]="campo.rotulo"
+                            [opcoes]="opcoesDe(campo)"
+                            subscriptSizing="dynamic"
+                            [style.grid-column]="'span ' + (campo.largura ?? 1)" />
         } @else {
         <mat-form-field appearance="outline" subscriptSizing="dynamic"
             [style.grid-column]="'span ' + (campo.largura ?? 1)">
           <mat-label>{{ campo.rotulo }}</mat-label>
 
-          @if (campo.tipo === 'select') {
-            <mat-select [formControlName]="campo.campo" typeaheadDebounceInterval="1000">
-              <mat-option [value]="0">—</mat-option>
-              @for (op of opcoesDe(campo); track op.id) {
-                <mat-option [value]="op.id">{{ op.descricao }}</mat-option>
-              }
-            </mat-select>
-          } @else if (campo.tipo === 'textarea') {
+          @if (campo.tipo === 'textarea') {
             <textarea matInput [formControlName]="campo.campo" rows="2"></textarea>
           } @else if (campo.tipo === 'senha') {
             <input matInput type="password" [formControlName]="campo.campo" autocomplete="new-password" />
@@ -105,7 +105,7 @@ import { CampoFicha, FichaConfig, TipoCampo } from './sge-ficha.types';
     }
     @media (max-width: 800px) {
       .sge-ficha { grid-template-columns: repeat(2, 1fr); }
-      mat-form-field { grid-column: span 2 !important; }
+      mat-form-field, sge-select-busca { grid-column: span 2 !important; }
     }
     input.num { text-align: right; }
     /* Checkboxes (booleanos + atalho "Isento") compactos: menor área de toque e rótulo. */

@@ -187,13 +187,13 @@ type Linha = Record<string, unknown>;
     .ficha-page__acoes { display: flex; gap: .5rem; flex-wrap: wrap; }
     mat-tab-group { padding-top: .5rem; }
     .papel { display: flex; flex-direction: column; gap: 1rem; padding-top: .75rem; }
-    .papel__off { color: rgba(0,0,0,.55); font-style: italic; margin: 0; }
+    .papel__off { color: var(--sge-text-muted); font-style: italic; margin: 0; }
     .cnaes { display: flex; flex-direction: column; gap: .6rem; padding-top: .75rem; }
     .cnaes .busca { max-width: 560px; }
     .cnaes .grade { width: 100%; border-collapse: collapse; font-size: .85rem; }
-    .cnaes .grade th, .cnaes .grade td { text-align: left; padding: .25rem .6rem; border-bottom: 1px solid #edeef3; }
-    .cnaes .grade th { background: #eef0f8; font-weight: 600; }
-    .cnaes .vazio { color: rgba(0,0,0,.55); font-style: italic; }
+    .cnaes .grade th, .cnaes .grade td { text-align: left; padding: .25rem .6rem; border-bottom: 1px solid var(--sge-border-subtle); }
+    .cnaes .grade th { background: var(--sge-table-head); font-weight: 600; }
+    .cnaes .vazio { color: var(--sge-text-muted); font-style: italic; }
   `],
 })
 export class CorrentistasFichaComponent {

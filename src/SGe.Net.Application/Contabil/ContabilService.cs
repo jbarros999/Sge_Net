@@ -25,8 +25,8 @@ public sealed class ContabilService(IContabilRepository repositorio)
         return repositorio.ListarLanctosAsync(new LanctoFiltro(dataInicio, dataFim, idConta), ct);
     }
 
-    /// <summary>Cria um lançamento manual (partida dobrada simples). Valida contas/valor/data.</summary>
-    public Task<int> CriarLanctoAsync(LanctoInput input, CancellationToken ct = default)
+    /// <summary>Cria um lançamento manual (partida dobrada simples). Valida contas/natureza analítica/valor/data.</summary>
+    public async Task<int> CriarLanctoAsync(LanctoInput input, CancellationToken ct = default)
     {
         var erros = new List<string>();
         if (input.IdContaDeb <= 0) erros.Add("Selecione a conta de débito.");
@@ -35,7 +35,20 @@ public sealed class ContabilService(IContabilRepository repositorio)
         if (input.Valor <= 0) erros.Add("O valor do lançamento deve ser maior que zero.");
         if (input.DataLancto <= 0) erros.Add("Informe a data do lançamento.");
         if (erros.Count > 0) throw new ValidacaoException(erros);
-        return repositorio.CriarLanctoAsync(input, ct);
+
+        var naturezas = await repositorio.ObterNaturezasContasAsync([input.IdContaDeb, input.IdContaCred], ct);
+        if (!naturezas.TryGetValue(input.IdContaDeb, out int natDeb))
+            erros.Add("Conta de débito não encontrada.");
+        else if (natDeb != 2)
+            erros.Add("A conta de débito deve ser analítica.");
+
+        if (!naturezas.TryGetValue(input.IdContaCred, out int natCred))
+            erros.Add("Conta de crédito não encontrada.");
+        else if (natCred != 2)
+            erros.Add("A conta de crédito deve ser analítica.");
+
+        if (erros.Count > 0) throw new ValidacaoException(erros);
+        return await repositorio.CriarLanctoAsync(input, ct);
     }
 
     public Task<bool> ExcluirLanctoAsync(int idLancto, CancellationToken ct = default) =>

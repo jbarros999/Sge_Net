@@ -22,7 +22,7 @@ const ROTINA_CHEQUE = 75;
     <p class="ajuda">A seleção em lote aceita cheques com baixa de origem contabilizada; cheques cadastrados manualmente ficam indisponíveis.</p>
     <sge-lista [config]="config" />
   `,
-  styles: [`.ajuda { margin: .75rem 1rem 0; color: rgba(0,0,0,.6); font-size: .85rem; }`],
+  styles: [`.ajuda { margin: .75rem 1rem 0; color: var(--sge-text-secondary); font-size: .85rem; }`],
 })
 export class ChequesListaComponent {
   private readonly cheques = inject(ChequesService);

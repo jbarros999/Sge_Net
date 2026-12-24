@@ -81,8 +81,10 @@ public interface ILookupRepository
 
     /// <summary>Transações contábeis (cad_transcontabil) — "Código - Descrição". Combos da baixa de contas.</summary>
     Task<IReadOnlyList<ItemLookup>> TransacoesContabeisAsync(CancellationToken ct = default);
-    /// <summary>Plano de contas (cad_contas) — "Código - Descrição". Conta débito/crédito da baixa.</summary>
-    Task<IReadOnlyList<ItemLookup>> ContasContabeisAsync(CancellationToken ct = default);
+    /// <summary>Plano de contas (cad_contas) — "Código - Descrição". Opcionalmente filtra apenas analíticas (idNatureza = 2).</summary>
+    Task<IReadOnlyList<ItemLookup>> ContasContabeisAsync(bool somenteAnaliticas = false, CancellationToken ct = default);
+    /// <summary>Grupos referenciais do plano de contas (cad_contasreferencial) — "Código - Descrição".</summary>
+    Task<IReadOnlyList<ItemLookup>> ContasReferenciaisAsync(CancellationToken ct = default);
     /// <summary>Categorias de endereço (Faturamento/Entrega/Cobrança — filhos de ENDEREÇOS idPai 30).</summary>
     Task<IReadOnlyList<ItemLookup>> CategoriasEnderecoAsync(CancellationToken ct = default);
     /// <summary>Busca CNAE (tab_cnae) por código/descrição — "Código - Descrição".</summary>

@@ -155,9 +155,15 @@ export class LookupsService {
     return this.http.get<ItemLookup[]>(`${this.base}/transacoes-contabeis`);
   }
 
-  /** Plano de contas (cad_contas) — conta débito/crédito da baixa. */
-  contasContabeis(): Observable<ItemLookup[]> {
-    return this.http.get<ItemLookup[]>(`${this.base}/contas-contabeis`);
+  /** Plano de contas (cad_contas) — opcionalmente somente analíticas (idNatureza = 2). */
+  contasContabeis(somenteAnaliticas = false): Observable<ItemLookup[]> {
+    const params = somenteAnaliticas ? new HttpParams().set('somenteAnaliticas', true) : undefined;
+    return this.http.get<ItemLookup[]>(`${this.base}/contas-contabeis`, params ? { params } : undefined);
+  }
+
+  /** Grupos referenciais do plano de contas (cad_contasreferencial). */
+  contasReferenciais(): Observable<ItemLookup[]> {
+    return this.http.get<ItemLookup[]>(`${this.base}/contas-referenciais`);
   }
 
   /** Categorias de endereço (Faturamento/Entrega/Cobrança). */

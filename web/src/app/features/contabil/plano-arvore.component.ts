@@ -32,12 +32,12 @@ import { SgePageHeaderComponent } from '../../shared/sge-page-header/sge-page-he
   styles: [`
     .pa { margin-top: 1rem; }
     .grade { width: 100%; border-collapse: collapse; font-size: .85rem; }
-    .grade th, .grade td { text-align: left; padding: .3rem .6rem; border-bottom: 1px solid #edeef3; }
-    .grade th { font-size: .8rem; color: rgba(0,0,0,.72); font-weight: 600; background: #eef0f8; }
+    .grade th, .grade td { text-align: left; padding: .3rem .6rem; border-bottom: 1px solid var(--sge-border-subtle); }
+    .grade th { font-size: .8rem; color: var(--sge-text-secondary); font-weight: 600; background: var(--sge-table-head); }
     .grade th.n, .grade td.n { text-align: right; }
-    .grade tr.sint { background: #eef1fb; }
-    .grade td.forte { font-weight: 600; color: var(--sge-brand, #283593); }
-    .vazio { color: rgba(0,0,0,.55); font-style: italic; }
+    .grade tr.sint { background: var(--sge-brand-soft); }
+    .grade td.forte { font-weight: 600; color: var(--sge-brand); }
+    .vazio { color: var(--sge-text-muted); font-style: italic; }
   `],
 })
 export class PlanoArvoreComponent {

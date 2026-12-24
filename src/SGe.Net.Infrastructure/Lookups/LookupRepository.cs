@@ -171,11 +171,21 @@ public sealed class LookupRepository(string connectionString) : ILookupRepositor
         return await ConsultarAsync(sql, null, ct);
     }
 
-    public async Task<IReadOnlyList<ItemLookup>> ContasContabeisAsync(CancellationToken ct = default)
+    public async Task<IReadOnlyList<ItemLookup>> ContasContabeisAsync(bool somenteAnaliticas = false, CancellationToken ct = default)
+    {
+        string where = somenteAnaliticas ? "WHERE idNatureza = 2" : "";
+        string sql = $"""
+            SELECT idConta AS Id, TRIM(CONCAT(COALESCE(Codigo,''),' - ',COALESCE(Descricao,''))) AS Descricao
+            FROM cad_contas {where} ORDER BY Codigo
+            """;
+        return await ConsultarAsync(sql, null, ct);
+    }
+
+    public async Task<IReadOnlyList<ItemLookup>> ContasReferenciaisAsync(CancellationToken ct = default)
     {
         const string sql = """
-            SELECT idConta AS Id, TRIM(CONCAT(COALESCE(Codigo,''),' - ',COALESCE(Descricao,''))) AS Descricao
-            FROM cad_contas ORDER BY Codigo
+            SELECT idReferencial AS Id, TRIM(CONCAT(COALESCE(Codigo,''),' - ',COALESCE(Descricao,''))) AS Descricao
+            FROM cad_contasreferencial ORDER BY Codigo
             """;
         return await ConsultarAsync(sql, null, ct);
     }

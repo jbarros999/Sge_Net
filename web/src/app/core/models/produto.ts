@@ -7,6 +7,8 @@ export interface ProdutoListItem {
   quantidadeEstoque: number;
   idSituacaoTributaria: number;
   statusDescricao: string;
+  ehProdutoAcabado: boolean;
+  ehMateriaPrima: boolean;
 }
 
 /** Detalhe completo (espelha ProdutoDto). */
@@ -40,4 +42,6 @@ export interface Produto {
   margemValorAgregado: number;
   aliquotaIcmsSt: number;
   percentualReducaoSt: number;
+  ehProdutoAcabado: boolean;
+  ehMateriaPrima: boolean;
 }

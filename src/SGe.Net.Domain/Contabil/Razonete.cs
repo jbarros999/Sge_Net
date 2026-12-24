@@ -89,4 +89,7 @@ public interface IContabilRepository
 
     /// <summary>Plano de contas hierárquico (árvore por prefixo do Código) com saldo consolidado até a data.</summary>
     Task<IReadOnlyList<PlanoContaNo>> PlanoHierarquicoAsync(long dataAte, CancellationToken ct = default);
+
+    /// <summary>Retorna o mapa idConta → idNatureza (1=Sintética, 2=Analítica) para validação de lançamentos.</summary>
+    Task<IReadOnlyDictionary<int, int>> ObterNaturezasContasAsync(IReadOnlyCollection<int> ids, CancellationToken ct = default);
 }

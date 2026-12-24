@@ -70,13 +70,13 @@ import { SgePageHeaderComponent } from '../../shared/sge-page-header/sge-page-he
     .ap { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
     .filtro { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
     .grade { width: 100%; border-collapse: collapse; font-size: .85rem; }
-    .grade th, .grade td { text-align: left; padding: .25rem .6rem; border-bottom: 1px solid #edeef3; }
-    .grade th { font-size: .8rem; color: rgba(0,0,0,.72); font-weight: 600; background: #eef0f8; }
+    .grade th, .grade td { text-align: left; padding: .25rem .6rem; border-bottom: 1px solid var(--sge-border-subtle); }
+    .grade th { font-size: .8rem; color: var(--sge-text-secondary); font-weight: 600; background: var(--sge-table-head); }
     .grade th.n, .grade td.n { text-align: right; }
-    .grade tbody tr:nth-child(even) { background: #f6f7fb; }
-    .grade td.forte { font-weight: 600; color: var(--sge-brand, #283593); }
-    .grade tfoot td { font-weight: 700; border-top: 2px solid #dfe1ee; }
-    .vazio, .dica { color: rgba(0,0,0,.55); font-style: italic; }
+    .grade tbody tr:nth-child(even) { background: var(--sge-zebra); }
+    .grade td.forte { font-weight: 600; color: var(--sge-brand); }
+    .grade tfoot td { font-weight: 700; border-top: 2px solid var(--sge-border); }
+    .vazio, .dica { color: var(--sge-text-muted); font-style: italic; }
   `],
 })
 export class ComissoesApuracaoComponent {

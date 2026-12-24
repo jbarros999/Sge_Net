@@ -12,7 +12,7 @@ public sealed class ProdutoService(IProdutoRepository repositorio)
         PagedResult<Produto> page = await repositorio.ListarAsync(filtro, ct);
 
         var itens = page.Itens.Select(p => new ProdutoListItemDto(
-            p.Id, p.Codigo, p.DescricaoEstoque, p.PrecoVenda, p.QuantidadeEstoque, p.IdSituacaoTributaria, p.StatusDescricao)).ToList();
+            p.Id, p.Codigo, p.DescricaoEstoque, p.PrecoVenda, p.QuantidadeEstoque, p.IdSituacaoTributaria, p.StatusDescricao, p.EhMateriaPrima, p.EhProdutoAcabado)).ToList();
 
         return new PagedResult<ProdutoListItemDto>(itens, page.Total, page.Pagina, page.Tamanho);
     }
@@ -94,6 +94,8 @@ public sealed class ProdutoService(IProdutoRepository repositorio)
             Largura = d.Largura,
             Altura = d.Altura,
             Comprimento = d.Comprimento,
+            EhMateriaPrima = d.EhMateriaPrima,
+            EhProdutoAcabado = d.EhProdutoAcabado
         };
     }
 
@@ -115,5 +117,5 @@ public sealed class ProdutoService(IProdutoRepository repositorio)
         p.PrecoCusto, p.CustoMedio, p.PrecoVenda, p.PrecoMinimo, p.PrecoMaximo, p.Margem,
         p.QuantidadeEstoque, p.EstoqueMinimo, p.EstoqueMaximo,
         p.IcmsAliquota, p.IcmsIncidencia, p.IpiAliquota, p.IpiIncidencia,
-        p.MargemValorAgregado, p.AliquotaIcmsSt, p.PercentualReducaoSt);
+        p.MargemValorAgregado, p.AliquotaIcmsSt, p.PercentualReducaoSt, p.EhMateriaPrima,p.EhProdutoAcabado);
 }

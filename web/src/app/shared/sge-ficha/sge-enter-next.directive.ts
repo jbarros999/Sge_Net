@@ -36,8 +36,8 @@ export class SgeEnterNextDirective {
     if (alvo instanceof HTMLTextAreaElement) return;        // quebra de linha
     if (alvo.closest('button, [role="button"], [data-sge-enter-action]')) return;
 
-    // Painel aberto (autocomplete ou select): o ENTER confirma a opção; não navega.
-    if (document.querySelector('.mat-mdc-autocomplete-panel, .mat-mdc-select-panel')) return;
+    // Painel aberto (autocomplete visível ou select): o ENTER confirma a opção; não navega.
+    if (document.querySelector('.mat-mdc-autocomplete-panel.mat-mdc-autocomplete-visible, .mat-mdc-select-panel')) return;
 
     ev.preventDefault();
     ev.stopPropagation();

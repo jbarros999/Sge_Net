@@ -152,10 +152,10 @@ import { SgePageHeaderComponent } from '../../shared/sge-page-header/sge-page-he
     .estoque__resumo b { font-size: 1.3rem; font-weight: 700; color: #1f2533; }
     .estoque__resumo span { font-size: .78rem; color: #777; }
     table.mini { width: 100%; border-collapse: collapse; font-size: .84rem; }
-    table.mini th { text-align: left; background: #eef0f8; font-weight: 600; padding: 2px 12px; height: 30px; }
+    table.mini th { text-align: left; background: var(--sge-table-head); font-weight: 600; padding: 2px 12px; height: 30px; }
     table.mini th.n, table.mini td.n { text-align: right; }
-    table.mini td { padding: 2px 12px; height: 28px; border-bottom: 1px solid #edeef3; }
-    table.mini tbody tr:nth-child(even) { background: #f6f7fb; }
+    table.mini td { padding: 2px 12px; height: 28px; border-bottom: 1px solid var(--sge-border-subtle); }
+    table.mini tbody tr:nth-child(even) { background: var(--sge-zebra); }
     .vazio { color: #999; padding: .6rem; font-size: .85rem; }
   `],
 })

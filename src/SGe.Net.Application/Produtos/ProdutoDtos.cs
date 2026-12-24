@@ -8,7 +8,9 @@ public sealed record ProdutoListItemDto(
     decimal PrecoVenda,
     decimal QuantidadeEstoque,
     int IdSituacaoTributaria,
-    string StatusDescricao);
+    string StatusDescricao,
+    bool EhMateriaPrima,
+    bool EhProdutoAcabado);
 
 /// <summary>Detalhe completo do produto (objFicha / &lt;sge-ficha&gt;).</summary>
 public sealed record ProdutoDto(
@@ -40,7 +42,10 @@ public sealed record ProdutoDto(
     decimal IpiIncidencia,
     decimal MargemValorAgregado,
     decimal AliquotaIcmsSt,
-    decimal PercentualReducaoSt);
+    decimal PercentualReducaoSt,
+    bool EhMateriaPrima = false,
+    bool EhProdutoAcabado = false
+);
 
 /// <summary>
 /// Entrada de criação/edição de produto (objFicha de escrita). Espelha as colunas editáveis
@@ -94,4 +99,7 @@ public sealed record ProdutoInputDto(
     decimal PesoLiquido = 0,
     decimal Largura = 0,
     decimal Altura = 0,
-    decimal Comprimento = 0);
+    decimal Comprimento = 0,
+    bool EhProdutoAcabado = false,
+    bool EhMateriaPrima = false
+);

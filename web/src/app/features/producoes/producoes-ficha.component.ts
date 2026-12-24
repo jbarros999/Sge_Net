@@ -9,8 +9,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
-import { MatSelectModule } from '@angular/material/select';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { SgeSelectBuscaComponent } from '../../shared/sge-select-busca/sge-select-busca.component';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { ItemLookup } from '../../core/models/item-lookup';
 import { LoteCandidato, ProducaoDetalhe } from '../../core/models/producao';
@@ -37,7 +37,7 @@ interface LinhaConsumo {
   imports: [
     RouterLink, FormsModule, DecimalPipe, SgePageHeaderComponent, SgeEnterNextDirective,
     MatButtonModule, MatIconModule, MatProgressBarModule, MatTooltipModule,
-    MatFormFieldModule, MatSelectModule, MatInputModule, SgeDecimalInputDirective,
+    MatFormFieldModule, SgeSelectBuscaComponent, MatInputModule, SgeDecimalInputDirective,
   ],
   template: `
     <sge-page-header [titulo]="modo() === 'novo' ? 'Baixa de produção' : ('OP ' + (op()?.id ?? ''))" icone="precision_manufacturing">
@@ -52,12 +52,7 @@ interface LinhaConsumo {
 
       @if (modo() === 'novo') {
         <section class="cab">
-          <mat-form-field appearance="outline" class="c-pa">
-            <mat-label>Produto acabado</mat-label>
-            <mat-select [ngModel]="idProduto()" (ngModelChange)="selecionarProduto($event)">
-              @for (p of produtos(); track p.id) { <mat-option [value]="p.id">{{ p.descricao }}</mat-option> }
-            </mat-select>
-          </mat-form-field>
+          <sge-select-busca class="c-pa" rotulo="Produto acabado" [opcoes]="produtos()" [ngModel]="idProduto()" (ngModelChange)="selecionarProduto($event)" />
           <mat-form-field appearance="outline" class="c-num">
             <mat-label>Qtde a produzir</mat-label>
             <input matInput type="text" inputmode="decimal" sgeDecimalInput min="0" [ngModel]="quantPedida()" (ngModelChange)="setQuantPedida($event)" />
@@ -149,26 +144,26 @@ interface LinhaConsumo {
   styles: [`
     .ficha-page { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
     .ficha-page__acoes { display: flex; gap: .5rem; flex-wrap: wrap; }
-    .erros { background: #fdecea; border: 1px solid #f5c6cb; border-radius: 6px; padding: .5rem 1rem; color: #842029; }
+    .erros { background: #fdecea; border: 1px solid #f5c6cb; border-radius: var(--sge-radius-sm); padding: .5rem 1rem; color: #842029; }
     .erros p { margin: .15rem 0; }
     .cab { display: grid; grid-template-columns: minmax(280px, 2fr) 160px 160px minmax(200px, 1fr); gap: .25rem .75rem; align-items: start; }
     .cab mat-form-field { width: 100%; }
     @media (max-width: 900px) { .cab { grid-template-columns: 1fr 1fr; } }
     .cab--ro { display: flex; flex-wrap: wrap; gap: 1.5rem; }
-    .cab--ro .rot { display: block; font-size: .72rem; color: rgba(0,0,0,.55); text-transform: uppercase; }
-    .itens h3 { margin: 0 0 .25rem; color: var(--sge-brand, #283593); }
-    .hint { font-weight: 400; font-size: .8rem; color: rgba(0,0,0,.55); }
+    .cab--ro .rot { display: block; font-size: .72rem; color: var(--sge-text-muted); text-transform: uppercase; }
+    .itens h3 { margin: 0 0 .25rem; color: var(--sge-brand); }
+    .hint { font-weight: 400; font-size: .8rem; color: var(--sge-text-muted); }
     .grade { width: 100%; border-collapse: collapse; font-size: .85rem; }
-    .grade th, .grade td { text-align: left; padding: .15rem .5rem; border-bottom: 1px solid #edeef3; }
-    .grade th { font-size: .8rem; color: rgba(0,0,0,.72); font-weight: 600; background: #eef0f8; }
+    .grade th, .grade td { text-align: left; padding: .15rem .5rem; border-bottom: 1px solid var(--sge-border-subtle); }
+    .grade th { font-size: .8rem; color: var(--sge-text-secondary); font-weight: 600; background: var(--sge-table-head); }
     .grade th.n, .grade td.n { text-align: right; }
-    .grade tbody tr:nth-child(even) { background: #f6f7fb; }
+    .grade tbody tr:nth-child(even) { background: var(--sge-zebra); }
     .grade tr.excede td { background: #fdecea; }
     .grade td.perda { color: #b26a00; }
     .cel { width: 100px; text-align: right; border: 1px solid #cfd2e0; border-radius: 4px; padding: 2px 5px; font: inherit; }
-    .cel:focus { outline: 2px solid var(--sge-brand, #283593); outline-offset: -1px; }
+    .cel:focus { outline: 2px solid var(--sge-brand); outline-offset: -1px; }
     .chip { padding: .15rem .55rem; border-radius: 12px; background: #e8f5e9; color: #2e7d32; font-size: .78rem; font-weight: 600; }
-    .vazio { color: rgba(0,0,0,.55); font-style: italic; }
+    .vazio { color: var(--sge-text-muted); font-style: italic; }
   `],
 })
 export class ProducoesFichaComponent {

@@ -96,8 +96,11 @@ public sealed class LookupService(ILookupRepository repositorio, ITabelaPrecoRep
     public Task<IReadOnlyList<ItemLookup>> TransacoesContabeisAsync(CancellationToken ct = default) =>
         repositorio.TransacoesContabeisAsync(ct);
 
-    public Task<IReadOnlyList<ItemLookup>> ContasContabeisAsync(CancellationToken ct = default) =>
-        repositorio.ContasContabeisAsync(ct);
+    public Task<IReadOnlyList<ItemLookup>> ContasContabeisAsync(bool somenteAnaliticas = false, CancellationToken ct = default) =>
+        repositorio.ContasContabeisAsync(somenteAnaliticas, ct);
+
+    public Task<IReadOnlyList<ItemLookup>> ContasReferenciaisAsync(CancellationToken ct = default) =>
+        repositorio.ContasReferenciaisAsync(ct);
 
     public Task<IReadOnlyList<ItemLookup>> CategoriasEnderecoAsync(CancellationToken ct = default) =>
         repositorio.CategoriasEnderecoAsync(ct);

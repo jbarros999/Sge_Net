@@ -102,21 +102,21 @@ import { SgePageHeaderComponent } from '../../shared/sge-page-header/sge-page-he
   `,
   styles: [`
     .nf { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
-    .nf__cab { display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: center; padding: .75rem 1rem; background: #e8eaf6; border-radius: 8px; }
-    .nf__status { margin-left: auto; font-weight: 600; color: #283593; }
+    .nf__cab { display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: center; padding: .75rem 1rem; background: var(--sge-brand-soft); border-radius: 8px; }
+    .nf__status { margin-left: auto; font-weight: 600; color: var(--sge-brand); }
     .nf__cancel { color: #b71c1c; }
     .nf__ok { color: #1b5e20; }
     .nf__nfe { display: flex; gap: 2rem; flex-wrap: wrap; padding: .6rem 1rem; background: #e8f5e9; border-radius: 8px; }
     .nf__nfe > div { display: flex; flex-direction: column; }
-    .nf__lbl { font-size: .72rem; color: rgba(0,0,0,.55); text-transform: uppercase; }
+    .nf__lbl { font-size: .72rem; color: var(--sge-text-muted); text-transform: uppercase; }
     .nf__chave { font-family: monospace; letter-spacing: .5px; }
     .nf__tab { width: 100%; border-collapse: collapse; font-size: .85rem; }
-    .nf__tab th, .nf__tab td { padding: .2rem .5rem; border-bottom: 1px solid #edeef3; }
-    .nf__tab th { color: rgba(0,0,0,.72); font-size: .76rem; font-weight: 600; background: #eef0f8; }
-    .nf__tab tbody tr:nth-child(even) { background: #f6f7fb; }
+    .nf__tab th, .nf__tab td { padding: .2rem .5rem; border-bottom: 1px solid var(--sge-border-subtle); }
+    .nf__tab th { color: var(--sge-text-secondary); font-size: .76rem; font-weight: 600; background: var(--sge-table-head); }
+    .nf__tab tbody tr:nth-child(even) { background: var(--sge-zebra); }
     .nf__tab .r { text-align: right; }
     .nf__tot { display: flex; gap: 1.2rem; flex-wrap: wrap; padding: .75rem 1rem; background: #f5f6fb; border-radius: 8px; }
-    .nf__total { margin-left: auto; font-size: 1.05rem; color: #283593; }
+    .nf__total { margin-left: auto; font-size: 1.05rem; color: var(--sge-brand); }
     .nf__acoes { display: flex; gap: .5rem; }
   `],
 })

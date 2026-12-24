@@ -136,8 +136,13 @@ public sealed class LookupsController(LookupService service) : ControllerBase
         Ok(await service.TransacoesContabeisAsync(ct));
 
     [HttpGet("contas-contabeis")]
-    public async Task<ActionResult<IReadOnlyList<ItemLookup>>> ContasContabeis(CancellationToken ct = default) =>
-        Ok(await service.ContasContabeisAsync(ct));
+    public async Task<ActionResult<IReadOnlyList<ItemLookup>>> ContasContabeis(
+        [FromQuery] bool somenteAnaliticas = false, CancellationToken ct = default) =>
+        Ok(await service.ContasContabeisAsync(somenteAnaliticas, ct));
+
+    [HttpGet("contas-referenciais")]
+    public async Task<ActionResult<IReadOnlyList<ItemLookup>>> ContasReferenciais(CancellationToken ct = default) =>
+        Ok(await service.ContasReferenciaisAsync(ct));
 
     [HttpGet("categorias-endereco")]
     public async Task<ActionResult<IReadOnlyList<ItemLookup>>> CategoriasEndereco(CancellationToken ct = default) =>

@@ -6,8 +6,8 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
-import { MatSelectModule } from '@angular/material/select';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { SgeSelectBuscaComponent } from '../../shared/sge-select-busca/sge-select-busca.component';
 import { UsuarioListItem } from '../../core/models/usuario';
 import { UsuariosService } from '../../core/usuarios.service';
 import { GrupoAcessoListItem, GruposAcessoService } from '../../core/grupos-acesso.service';
@@ -21,20 +21,18 @@ import { SgePageHeaderComponent } from '../../shared/sge-page-header/sge-page-he
   selector: 'app-usuario-perfil',
   imports: [
     FormsModule, SgePageHeaderComponent,
-    MatFormFieldModule, MatSelectModule, MatCheckboxModule, MatButtonModule, MatIconModule, MatProgressBarModule,
+    MatFormFieldModule, SgeSelectBuscaComponent, MatCheckboxModule, MatButtonModule, MatIconModule, MatProgressBarModule,
   ],
   template: `
     <sge-page-header titulo="Usuários × Perfis" icone="manage_accounts" />
 
     <div class="up">
-      <mat-form-field appearance="outline" subscriptSizing="dynamic" class="up__user">
-        <mat-label>Usuário</mat-label>
-        <mat-select [(ngModel)]="usuarioId" (ngModelChange)="carregarUsuario($event)">
-          @for (u of usuarios(); track u.id) {
-            <mat-option [value]="u.id">{{ u.login }}{{ u.acessoTotal ? ' (admin)' : '' }}</mat-option>
-          }
-        </mat-select>
-      </mat-form-field>
+      <sge-select-busca class="up__user"
+                        rotulo="Usuário"
+                        subscriptSizing="dynamic"
+                        [opcoes]="usuariosOpcoes()"
+                        [(ngModel)]="usuarioId"
+                        (ngModelChange)="carregarUsuario($event)" />
 
       @if (carregando()) { <mat-progress-bar mode="indeterminate" /> }
 
@@ -68,8 +66,8 @@ import { SgePageHeaderComponent } from '../../shared/sge-page-header/sge-page-he
   styles: [`
     .up { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
     .up__user { width: min(360px, 100%); }
-    .up__aviso { display: flex; align-items: center; gap: .5rem; background: #e8eaf6; color: #283593; border-radius: 8px; padding: .6rem 1rem; }
-    .up__area h3 { margin: 0 0 .4rem; color: var(--sge-brand, #283593); font-size: .95rem; }
+    .up__aviso { display: flex; align-items: center; gap: .5rem; background: var(--sge-brand-soft); color: var(--sge-brand); border-radius: 8px; padding: .6rem 1rem; }
+    .up__area h3 { margin: 0 0 .4rem; color: var(--sge-brand); font-size: .95rem; }
     .up__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: .4rem 1rem; }
     .up__grid .d { color: #777; font-size: .82rem; }
     .up__acoes { margin-top: .5rem; }
@@ -82,6 +80,8 @@ export class UsuarioPerfilComponent {
   private readonly snack = inject(MatSnackBar);
 
   readonly usuarios = signal<UsuarioListItem[]>([]);
+  readonly usuariosOpcoes = computed(() =>
+    this.usuarios().map((u) => ({ id: u.id, descricao: `${u.login}${u.acessoTotal ? ' (admin)' : ''}` })));
   readonly grupos = signal<GrupoAcessoListItem[]>([]);
   readonly usuarioId = signal<number | null>(null);
   readonly marcados = signal<Set<number>>(new Set());
@@ -105,6 +105,12 @@ export class UsuarioPerfilComponent {
   }
 
   carregarUsuario(idUsuario: number): void {
+    if (!idUsuario) {
+      this.usuarioId.set(null);
+      this.marcados.set(new Set());
+      this.avisoAdmin.set(false);
+      return;
+    }
     this.avisoAdmin.set(this.usuarios().find((u) => u.id === idUsuario)?.acessoTotal ?? false);
     this.carregando.set(true);
     this.gruposSvc.gruposDoUsuario(idUsuario).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({

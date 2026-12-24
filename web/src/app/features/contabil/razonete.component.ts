@@ -7,12 +7,13 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
-import { MatSelectModule } from '@angular/material/select';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { SgeSelectBuscaComponent } from '../../shared/sge-select-busca/sge-select-busca.component';
 import { Razonete, ContabilService } from '../../core/contabil.service';
 import { LookupsService } from '../../core/lookups.service';
 import { ItemLookup } from '../../core/models/item-lookup';
 import { SgePageHeaderComponent } from '../../shared/sge-page-header/sge-page-header.component';
+import { SgeEnterNextDirective } from '../../shared/sge-ficha/sge-enter-next.directive';
 
 /**
  * Razonete (razão) de uma conta contábil — fiel ao clsExtratoConta: dado uma conta + período,
@@ -23,19 +24,14 @@ import { SgePageHeaderComponent } from '../../shared/sge-page-header/sge-page-he
   selector: 'app-razonete',
   imports: [
     FormsModule, CurrencyPipe, DatePipe, SgePageHeaderComponent,
-    MatButtonModule, MatIconModule, MatProgressBarModule, MatFormFieldModule, MatInputModule, MatSelectModule,
+    MatButtonModule, MatIconModule, MatProgressBarModule, MatFormFieldModule, MatInputModule, SgeSelectBuscaComponent, SgeEnterNextDirective,
   ],
   template: `
     <sge-page-header titulo="Razonete (Contábil)" icone="account_balance" />
 
-    <div class="rz">
+    <div class="rz" sgeEnterNext>
       <section class="filtro">
-        <mat-form-field appearance="outline" class="conta"><mat-label>Conta contábil</mat-label>
-          <mat-select [(ngModel)]="idConta">
-            <mat-option [value]="0">—</mat-option>
-            @for (c of contas(); track c.id) { <mat-option [value]="c.id">{{ c.descricao }}</mat-option> }
-          </mat-select>
-        </mat-form-field>
+        <sge-select-busca class="conta" rotulo="Conta contábil" [opcoes]="contas()" [(ngModel)]="idConta" />
         <mat-form-field appearance="outline"><mat-label>Data inicial</mat-label>
           <input matInput type="date" [(ngModel)]="dataInicio" /></mat-form-field>
         <mat-form-field appearance="outline"><mat-label>Data final</mat-label>
@@ -88,14 +84,14 @@ import { SgePageHeaderComponent } from '../../shared/sge-page-header/sge-page-he
     .filtro .conta { min-width: 280px; }
     .tit { margin: .4rem 0 0; font-size: 1rem; }
     .grade { width: 100%; border-collapse: collapse; font-size: .85rem; }
-    .grade th, .grade td { text-align: left; padding: .25rem .6rem; border-bottom: 1px solid #edeef3; }
-    .grade th { font-size: .8rem; color: rgba(0,0,0,.72); font-weight: 600; background: #eef0f8; }
+    .grade th, .grade td { text-align: left; padding: .25rem .6rem; border-bottom: 1px solid var(--sge-border-subtle); }
+    .grade th { font-size: .8rem; color: var(--sge-text-secondary); font-weight: 600; background: var(--sge-table-head); }
     .grade th.n, .grade td.n { text-align: right; }
-    .grade tbody tr:nth-child(even) { background: #f6f7fb; }
-    .grade tr.ant td { color: rgba(0,0,0,.6); font-style: italic; background: #fbfbfe; }
-    .grade td.forte { font-weight: 600; color: var(--sge-brand, #283593); }
-    .grade tfoot td { font-weight: 700; border-top: 2px solid #dfe1ee; }
-    .vazio, .dica { color: rgba(0,0,0,.55); font-style: italic; }
+    .grade tbody tr:nth-child(even) { background: var(--sge-zebra); }
+    .grade tr.ant td { color: var(--sge-text-secondary); font-style: italic; background: #fbfbfe; }
+    .grade td.forte { font-weight: 600; color: var(--sge-brand); }
+    .grade tfoot td { font-weight: 700; border-top: 2px solid var(--sge-border); }
+    .vazio, .dica { color: var(--sge-text-muted); font-style: italic; }
   `],
 })
 export class RazoneteComponent {

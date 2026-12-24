@@ -8,7 +8,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
-import { MatSelectModule } from '@angular/material/select';
+import { SgeSelectBuscaComponent } from '../../shared/sge-select-busca/sge-select-busca.component';
 import { SgeDecimalInputDirective } from '../../shared/sge-decimal-input.directive';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { debounceTime, Subject, switchMap } from 'rxjs';
@@ -16,6 +16,7 @@ import { ContasService } from '../../core/contas.service';
 import { LookupsService } from '../../core/lookups.service';
 import { ItemLookup } from '../../core/models/item-lookup';
 import { SgePageHeaderComponent } from '../../shared/sge-page-header/sge-page-header.component';
+import { SgeEnterNextDirective } from '../../shared/sge-ficha/sge-enter-next.directive';
 
 interface LinhaParcela { parcela: number; vencto: string; valor: number; }
 
@@ -28,13 +29,13 @@ interface LinhaParcela { parcela: number; vencto: string; valor: number; }
   selector: 'app-conta-avulsa',
   imports: [
     FormsModule, CurrencyPipe, SgePageHeaderComponent,
-    MatAutocompleteModule, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, MatSelectModule,
-    SgeDecimalInputDirective,
+    MatAutocompleteModule, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, SgeSelectBuscaComponent,
+    SgeDecimalInputDirective, SgeEnterNextDirective,
   ],
   template: `
     <sge-page-header [titulo]="(tipo === 'pagar' ? 'Novo título a pagar' : 'Novo título a receber')" icone="note_add" />
 
-    <div class="av">
+    <div class="av" sgeEnterNext>
       <section class="bloco">
         <mat-form-field appearance="outline" class="c2">
           <mat-label>Cliente / Fornecedor</mat-label>
@@ -50,21 +51,9 @@ interface LinhaParcela { parcela: number; vencto: string; valor: number; }
       </section>
 
       <section class="bloco">
-        <mat-form-field appearance="outline"><mat-label>Forma de pagamento</mat-label>
-          <mat-select [(ngModel)]="idFormaPagto">
-            <mat-option [value]="0">—</mat-option>
-            @for (f of formas(); track f.id) { <mat-option [value]="f.id">{{ f.descricao }}</mat-option> }
-          </mat-select></mat-form-field>
-        <mat-form-field appearance="outline"><mat-label>Fórmula de pagamento</mat-label>
-          <mat-select [(ngModel)]="idFormulaPagto">
-            <mat-option [value]="0">—</mat-option>
-            @for (f of formulas(); track f.id) { <mat-option [value]="f.id">{{ f.descricao }}</mat-option> }
-          </mat-select></mat-form-field>
-        <mat-form-field appearance="outline"><mat-label>Transação contábil</mat-label>
-          <mat-select [(ngModel)]="idTransContabil">
-            <mat-option [value]="0">—</mat-option>
-            @for (t of transacoes(); track t.id) { <mat-option [value]="t.id">{{ t.descricao }}</mat-option> }
-          </mat-select></mat-form-field>
+        <sge-select-busca rotulo="Forma de pagamento" [opcoes]="formas()" [(ngModel)]="idFormaPagto" />
+        <sge-select-busca rotulo="Fórmula de pagamento" [opcoes]="formulas()" [(ngModel)]="idFormulaPagto" />
+        <sge-select-busca rotulo="Transação contábil" [opcoes]="transacoes()" [(ngModel)]="idTransContabil" />
         <mat-form-field appearance="outline"><mat-label>Competência</mat-label>
           <input matInput type="date" [(ngModel)]="competencia" /></mat-form-field>
       </section>
@@ -109,17 +98,17 @@ interface LinhaParcela { parcela: number; vencto: string; valor: number; }
   `,
   styles: [`
     .av { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; max-width: 900px; }
-    .bloco { display: flex; gap: .8rem; flex-wrap: wrap; } .bloco > mat-form-field { flex: 1; min-width: 180px; }
+    .bloco { display: flex; gap: .8rem; flex-wrap: wrap; } .bloco > mat-form-field, .bloco > sge-select-busca { flex: 1; min-width: 180px; }
     .bloco .c2 { flex: 2; } .bloco .c4 { flex: 4; }
-    .parc { border: 1px solid #edeef3; border-radius: 6px; padding: .6rem; }
+    .parc { border: 1px solid var(--sge-border-subtle); border-radius: 6px; padding: .6rem; }
     .parc__top { display: flex; align-items: center; gap: .6rem; margin-bottom: .4rem; }
     .parc__top .gap { flex: 1; } .parc__top .nger { width: 110px; } .parc__top .soma.erro { color: #c62828; }
     .grade { width: 100%; border-collapse: collapse; font-size: .85rem; }
-    .grade th, .grade td { text-align: left; padding: .2rem .5rem; border-bottom: 1px solid #f0f1f5; }
+    .grade th, .grade td { text-align: left; padding: .2rem .5rem; border-bottom: 1px solid var(--sge-border-subtle); }
     .grade th.n, .grade td.n { text-align: right; }
-    .grade input { width: 100%; border: 1px solid #dfe1ee; border-radius: 4px; padding: .2rem .3rem; }
+    .grade input { width: 100%; border: 1px solid var(--sge-border); border-radius: 4px; padding: .2rem .3rem; }
     .grade td.n input { text-align: right; }
-    .vazio { color: rgba(0,0,0,.5); font-style: italic; }
+    .vazio { color: var(--sge-text-muted); font-style: italic; }
     .acoes { display: flex; gap: .6rem; justify-content: flex-end; }
   `],
 })

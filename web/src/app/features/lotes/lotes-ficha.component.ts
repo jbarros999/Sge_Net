@@ -10,8 +10,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
-import { MatSelectModule } from '@angular/material/select';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { SgeSelectBuscaComponent } from '../../shared/sge-select-busca/sge-select-busca.component';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { ItemLookup } from '../../core/models/item-lookup';
 import { AuthService } from '../../core/auth.service';
@@ -46,7 +46,7 @@ const LINHA_VAZIA: LinhaItem = {
   imports: [
     RouterLink, FormsModule, DecimalPipe, SgePageHeaderComponent, SgeEnterNextDirective,
     MatButtonModule, MatIconModule, MatProgressBarModule, MatTooltipModule,
-    MatFormFieldModule, MatSelectModule, MatInputModule, SgeDecimalInputDirective,
+    MatFormFieldModule, SgeSelectBuscaComponent, MatInputModule, SgeDecimalInputDirective,
   ],
   template: `
     <sge-page-header [titulo]="modo() === 'novo' ? 'Novo lote' : 'Lote de recebimento'" icone="inventory">
@@ -63,12 +63,7 @@ const LINHA_VAZIA: LinhaItem = {
       }
 
       <section class="cab">
-        <mat-form-field appearance="outline" class="c-prod">
-          <mat-label>Produtor / Fornecedor</mat-label>
-          <mat-select [(ngModel)]="idCorrentista">
-            @for (p of produtores(); track p.id) { <mat-option [value]="p.id">{{ p.descricao }}</mat-option> }
-          </mat-select>
-        </mat-form-field>
+        <sge-select-busca class="c-prod" rotulo="Produtor / Fornecedor" [opcoes]="produtores()" [(ngModel)]="idCorrentista" />
         <mat-form-field appearance="outline" class="c-num">
           <mat-label>Nº do lote</mat-label>
           <input matInput type="number" [(ngModel)]="loteNumero" />
@@ -114,16 +109,18 @@ const LINHA_VAZIA: LinhaItem = {
               @for (item of itens(); track $index) {
                 <tr>
                   <td class="prod">
-                    <select class="celsel" [ngModel]="item.idProduto" (ngModelChange)="set($index, 'idProduto', $event)">
-                      <option [ngValue]="0">— produto —</option>
-                      @for (p of produtos(); track p.id) { <option [ngValue]="p.id">{{ p.descricao }}</option> }
-                    </select>
+                    <sge-select-busca [compacto]="true"
+                                      placeholder="— produto —"
+                                      [opcoes]="produtos()"
+                                      [ngModel]="item.idProduto"
+                                      (ngModelChange)="set($index, 'idProduto', $event)" />
                   </td>
                   <td class="un">
-                    <select class="celsel celsel--un" [ngModel]="item.idUnidade" (ngModelChange)="set($index, 'idUnidade', $event)">
-                      <option [ngValue]="0">—</option>
-                      @for (u of unidades(); track u.id) { <option [ngValue]="u.id">{{ u.descricao }}</option> }
-                    </select>
+                    <sge-select-busca [compacto]="true"
+                                      placeholder="—"
+                                      [opcoes]="unidades()"
+                                      [ngModel]="item.idUnidade"
+                                      (ngModelChange)="set($index, 'idUnidade', $event)" />
                   </td>
                   <td class="n"><input class="cel" type="text" inputmode="decimal" sgeDecimalInput [ngModel]="item.qtdeRecebida" (ngModelChange)="set($index, 'qtdeRecebida', $event)" /></td>
                   <td class="n"><input class="cel" type="text" inputmode="decimal" sgeDecimalInput [ngModel]="item.pesoRecebido" (ngModelChange)="set($index, 'pesoRecebido', $event)" /></td>
@@ -163,7 +160,7 @@ const LINHA_VAZIA: LinhaItem = {
   styles: [`
     .ficha-page { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
     .ficha-page__acoes { display: flex; gap: .5rem; flex-wrap: wrap; }
-    .erros { background: #fdecea; border: 1px solid #f5c6cb; border-radius: 6px; padding: .5rem 1rem; color: #842029; }
+    .erros { background: #fdecea; border: 1px solid #f5c6cb; border-radius: var(--sge-radius-sm); padding: .5rem 1rem; color: #842029; }
     .erros p { margin: .15rem 0; }
     /* Cabeçalho: grade alinhada (sem flex-wrap bagunçado) */
     .cab { display: grid; grid-template-columns: minmax(240px, 2fr) 110px 150px 150px 130px minmax(200px, 1fr); gap: .25rem .75rem; align-items: start; }
@@ -173,22 +170,22 @@ const LINHA_VAZIA: LinhaItem = {
     @media (max-width: 900px) { .cab { grid-template-columns: 1fr 1fr; } }
 
     .itens__cab { display: flex; align-items: center; justify-content: space-between; margin-bottom: .25rem; }
-    .itens__cab h3 { margin: 0; color: var(--sge-brand, #283593); }
+    .itens__cab h3 { margin: 0; color: var(--sge-brand); }
     .grade { width: 100%; border-collapse: collapse; font-size: .85rem; }
-    .grade th, .grade td { text-align: left; padding: .15rem .4rem; border-bottom: 1px solid #edeef3; vertical-align: middle; }
-    .grade th { font-size: .75rem; color: rgba(0,0,0,.72); font-weight: 600; background: #eef0f8; }
+    .grade th, .grade td { text-align: left; padding: .15rem .4rem; border-bottom: 1px solid var(--sge-border-subtle); vertical-align: middle; }
+    .grade th { font-size: .75rem; color: var(--sge-text-secondary); font-weight: 600; background: var(--sge-table-head); }
     .grade th.n, .grade td.n { text-align: right; } .grade th.a, .grade td.a { width: 44px; text-align: center; }
-    .grade td.prod { min-width: 220px; } .grade td.un { width: 96px; }
+    .grade td.prod { min-width: 220px; } .grade td.un { width: 120px; }
     .grade td.n { width: 96px; } .grade td.total { font-weight: 600; }
-    .grade tbody tr:nth-child(even) { background: #f6f7fb; }
+    .grade tbody tr:nth-child(even) { background: var(--sge-zebra); }
     /* Inputs/selects compactos (estilo DataTables/pedido) — entram no fluxo do ENTER */
     .cel { width: 88px; text-align: right; border: 1px solid #cfd2e0; border-radius: 4px; padding: 2px 5px; font: inherit; }
     .celsel { width: 100%; border: 1px solid #cfd2e0; border-radius: 4px; padding: 2px 4px; font: inherit; background: #fff; }
     .celsel--un { width: 88px; }
-    .cel:focus, .celsel:focus { outline: 2px solid var(--sge-brand, #283593); outline-offset: -1px; }
+    .cel:focus, .celsel:focus { outline: 2px solid var(--sge-brand); outline-offset: -1px; }
     .grade .a button.mat-mdc-icon-button { width: 30px; height: 30px; padding: 3px; }
-    .grade tfoot td { font-weight: 600; border-top: 2px solid #dfe1ee; }
-    .vazio { color: rgba(0,0,0,.55); font-style: italic; }
+    .grade tfoot td { font-weight: 600; border-top: 2px solid var(--sge-border); }
+    .vazio { color: var(--sge-text-muted); font-style: italic; }
   `],
 })
 export class LotesFichaComponent {

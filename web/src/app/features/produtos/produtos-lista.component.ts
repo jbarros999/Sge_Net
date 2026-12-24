@@ -31,7 +31,9 @@ export class ProdutosListaComponent {
       { campo: 'descricao', titulo: 'Descrição' },
       { campo: 'precoVenda', titulo: 'Preço venda', tipo: 'moeda' },
       { campo: 'quantidadeEstoque', titulo: 'Estoque', tipo: 'numero', chaveOrdenacao: 'estoque' },
-      { campo: 'statusDescricao', titulo: 'Status', chaveOrdenacao: 'status' },
+      {campo: 'ehMateriaPrima', titulo: 'Matéria-prima'  },
+      {campo: 'ehProdutoAcabado', titulo: 'Produto acabado'},  
+      { campo: 'statusDescricao', titulo: 'Status', chaveOrdenacao: 'status' }
     ],
     buscar: (filtro) => this.produtos.listar(filtro),
     aoSelecionar: (p) => void this.router.navigate(['/produtos', p.id]),

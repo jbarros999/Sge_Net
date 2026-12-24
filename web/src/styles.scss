@@ -1,89 +1,129 @@
-
-// Include theming for Angular Material with `mat.theme()`.
-// This Sass mixin will define CSS variables that are used for styling Angular Material
-// components according to the Material 3 design spec.
-// Learn more about theming and how to use it for your application's
-// custom components at https://material.angular.dev/guide/theming
 @use '@angular/material' as mat;
 
 html {
   @include mat.theme((
     color: (
-      primary: mat.$azure-palette,
-      tertiary: mat.$blue-palette,
+      primary: mat.$blue-palette,
+      tertiary: mat.$violet-palette,
     ),
-    typography: Roboto,
-    density: 0,
+    typography: Inter,
+    density: -1,
   ));
+
+  // Alinha toda a paleta M3 ao índigo da marca SGe (evita azul-celeste em checkboxes/foco/progress).
+  --mat-sys-primary: #283593;
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-primary-container: #e8eaf6;
+  --mat-sys-on-primary-container: #1a237e;
+  --mat-sys-secondary: #475467;
+  --mat-sys-secondary-container: #eef2ff;
+  --mat-sys-on-secondary-container: #283593;
+  --mat-sys-surface: #ffffff;
+  --mat-sys-surface-container-low: #f7f8fb;
+  --mat-sys-surface-container: #f4f6fb;
+  --mat-sys-outline: #cbd2e1;
+  --mat-sys-outline-variant: #e4e7ec;
+  --mat-sys-on-surface: #1d2939;
+  --mat-sys-on-surface-variant: #667085;
 }
 
-body {
-  // Default the application to a light color theme. This can be changed to
-  // `dark` to enable the dark color theme, or to `light dark` to defer to the
-  // user's system settings.
-  color-scheme: light;
-
-  // Set a default background, font and text colors for the application using
-  // Angular Material's system-level CSS variables. Learn more about these
-  // variables at https://material.angular.dev/guide/system-variables
-  background-color: var(--mat-sys-surface);
-  color: var(--mat-sys-on-surface);
-  font: var(--mat-sys-body-medium);
-
-  // Reset the user agent margin.
-  margin: 0;
-}
 :root {
   --sge-brand: #283593;
   --sge-brand-dark: #1a237e;
+  --sge-brand-soft: #eef2ff;
   --sge-brand-contrast: #ffffff;
   --sge-surface: #ffffff;
-  --sge-background: #f4f6fb;
-  --sge-border: #e1e5ef;
-  --sge-border-strong: #cbd2e1;
-  --sge-text: #1f2937;
+  --sge-background: #f5f7fb;
+  --sge-table-head: #f8f9fc;
+  --sge-zebra: #fafbfd;
+  --sge-border: #e4e7ec;
+  --sge-border-subtle: #eef0f4;
+  --sge-border-strong: #d0d5dd;
+  --sge-text: #1d2939;
+  --sge-text-secondary: #475467;
   --sge-text-muted: #667085;
-  --sge-hover: #edf1fa;
-  --sge-success: #237a43;
+  --sge-hover: #eef2ff;
+  --sge-success: #067647;
+  --sge-success-bg: #ecfdf3;
   --sge-danger: #b42318;
+  --sge-danger-bg: #fef3f2;
   --sge-warning: #b54708;
+  --sge-warning-bg: #fffaeb;
+  --sge-neutral: #475467;
+  --sge-neutral-bg: #f2f4f7;
   --sge-radius: 10px;
-  --sge-shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 4px 16px rgba(16, 24, 40, .04);
+  --sge-radius-sm: 8px;
+  --sge-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 2px 8px rgba(16, 24, 40, .03);
 }
 
 html, body {
   height: 100%;
   background: var(--sge-background);
   color: var(--sge-text);
+  color-scheme: light;
 }
 
 body {
   margin: 0;
-  font-family: Roboto, "Helvetica Neue", sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 * {
   box-sizing: border-box;
 }
 
-button, input, textarea, mat-select {
+button, input, textarea, select, mat-select {
   font-family: inherit;
+}
+
+// Ícones mais finos e modernos via Material Symbols Outlined (compatível com os nomes ligature atuais).
+.material-icons,
+.mat-icon {
+  font-family: 'Material Symbols Outlined' !important;
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: 'FILL' 0, 'wght' 350, 'GRAD' 0, 'opsz' 24;
+}
+
+// Números alinhados em coluna em todas as grades e inputs monetários.
+.num,
+.n,
+td.num,
+th.num,
+td.n,
+th.n,
+input.num,
+.cel {
+  font-variant-numeric: tabular-nums;
 }
 
 .mat-mdc-form-field {
   --mdc-outlined-text-field-outline-color: var(--sge-border-strong);
-  --mdc-outlined-text-field-hover-outline-color: #aab3c7;
+  --mdc-outlined-text-field-hover-outline-color: #98a2b3;
   --mdc-outlined-text-field-focus-outline-color: var(--sge-brand);
-  --mdc-outlined-text-field-container-shape: 8px;
+  --mdc-outlined-text-field-container-shape: var(--sge-radius-sm);
 }
 
 .mat-mdc-table {
-  --mat-table-row-item-outline-color: #edf0f5;
+  --mat-table-row-item-outline-color: var(--sge-border-subtle);
 }
 
 .mat-mdc-paginator {
   border-top: 1px solid var(--sge-border);
   background: var(--sge-surface);
+  font-variant-numeric: tabular-nums;
 }
 
 .mat-mdc-card,
@@ -94,14 +134,101 @@ button, input, textarea, mat-select {
   background: var(--sge-surface);
 }
 
+// Tabela padrão limpa do SGe (uso opcional direto ou via tokens compartilhados).
+.sge-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.85rem;
+  background: var(--sge-surface);
+  border: 1px solid var(--sge-border);
+  border-radius: var(--sge-radius);
+  overflow: hidden;
+
+  th, td {
+    text-align: left;
+    padding: 0.45rem 0.7rem;
+    border-bottom: 1px solid var(--sge-border-subtle);
+  }
+
+  th {
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--sge-text-secondary);
+    background: var(--sge-table-head);
+    border-bottom-color: var(--sge-border);
+  }
+
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  tbody tr:nth-child(even) {
+    background: var(--sge-zebra);
+  }
+
+  tbody tr:hover {
+    background: var(--sge-hover);
+  }
+
+  tfoot td {
+    font-weight: 600;
+    background: var(--sge-table-head);
+    border-top: 1px solid var(--sge-border);
+    border-bottom: 0;
+  }
+}
+
+// Badges discretos de status (substituem texto colorido na linha inteira).
+.sge-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.45;
+  white-space: nowrap;
+  background: var(--sge-neutral-bg);
+  color: var(--sge-neutral);
+}
+
+.sge-badge--ativo {
+  background: var(--sge-success-bg);
+  color: var(--sge-success);
+}
+
+.sge-badge--pendente {
+  background: var(--sge-warning-bg);
+  color: var(--sge-warning);
+}
+
+.sge-badge--cancelado {
+  background: var(--sge-danger-bg);
+  color: var(--sge-danger);
+}
+
+.sge-badge--inativo {
+  background: var(--sge-neutral-bg);
+  color: var(--sge-text-muted);
+}
+
+.sge-badge--info {
+  background: var(--sge-brand-soft);
+  color: var(--sge-brand);
+}
+
 .sge-btn-brand.mat-mdc-unelevated-button {
   --mdc-filled-button-container-color: var(--sge-brand);
   --mdc-filled-button-label-text-color: #fff;
+  border-radius: var(--sge-radius-sm);
 }
 
 .sge-btn-brand-contrast.mat-mdc-unelevated-button {
-  --mdc-filled-button-container-color: #fff;
-  --mdc-filled-button-label-text-color: var(--sge-brand-dark);
+  --mdc-filled-button-container-color: var(--sge-brand-soft);
+  --mdc-filled-button-label-text-color: var(--sge-brand);
+  border-radius: var(--sge-radius-sm);
 }
 
 .pedido-confirmacao-toast-panel {
@@ -128,11 +255,12 @@ button, input, textarea, mat-select {
   padding: 0 !important;
 }
 
+// Acordeão da sidebar clara: limpo, compacto e discreto.
 .menu__acc {
   --mat-expansion-container-background-color: transparent;
-  --mat-expansion-container-text-color: #ffffff;
-  --mat-expansion-header-text-color: #ffffff;
-  --mat-expansion-header-indicator-color: #ffffff;
+  --mat-expansion-container-text-color: var(--sge-text-secondary);
+  --mat-expansion-header-text-color: var(--sge-text-muted);
+  --mat-expansion-header-indicator-color: var(--sge-text-muted);
 
   .mat-expansion-panel {
     box-shadow: none;
@@ -141,18 +269,22 @@ button, input, textarea, mat-select {
 
   .mat-expansion-panel-header {
     padding: 0 1rem;
-    height: 46px;
+    height: 38px;
+  }
+
+  .mat-expansion-panel-header:hover {
+    background: var(--sge-zebra) !important;
   }
 
   .mat-expansion-panel-body {
-    padding: 0 0 0.5rem;
+    padding: 0 0 0.35rem;
   }
 
   mat-panel-title {
-    font-size: 0.72rem;
+    font-size: 0.69rem;
     font-weight: 600;
-    letter-spacing: 0.6px;
-    opacity: 0.85;
+    letter-spacing: 0.06em;
+    color: var(--sge-text-muted);
     text-transform: uppercase;
   }
 }

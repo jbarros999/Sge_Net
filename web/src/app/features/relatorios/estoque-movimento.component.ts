@@ -7,7 +7,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
-import { MatSelectModule } from '@angular/material/select';
+import { SgeSelectBuscaComponent } from '../../shared/sge-select-busca/sge-select-busca.component';
 import { ItemLookup } from '../../core/models/item-lookup';
 import { LookupsService } from '../../core/lookups.service';
 import { EstoqueMovimento, RelatoriosService } from '../../core/relatorios.service';
@@ -21,16 +21,13 @@ const fmtNum = (n: number) => Number(n).toLocaleString('pt-BR', { minimumFractio
   selector: 'app-estoque-movimento',
   imports: [
     FormsModule, DatePipe, DecimalPipe, SgePageHeaderComponent,
-    MatButtonModule, MatIconModule, MatProgressBarModule, MatFormFieldModule, MatInputModule, MatSelectModule,
+    MatButtonModule, MatIconModule, MatProgressBarModule, MatFormFieldModule, MatInputModule, SgeSelectBuscaComponent,
   ],
   template: `
     <sge-page-header titulo="Estoque — Movimento" icone="sync_alt" />
     <div class="rel">
       <section class="filtro">
-        <mat-form-field appearance="outline" class="prod"><mat-label>Produto</mat-label>
-          <mat-select [(ngModel)]="idProduto">
-            @for (p of produtos(); track p.id) { <mat-option [value]="p.id">{{ p.descricao }}</mat-option> }
-          </mat-select></mat-form-field>
+        <sge-select-busca class="prod" rotulo="Produto" [opcoes]="produtos()" [(ngModel)]="idProduto" />
         <mat-form-field appearance="outline"><mat-label>Data inicial</mat-label><input matInput type="date" [(ngModel)]="dataInicio" /></mat-form-field>
         <mat-form-field appearance="outline"><mat-label>Data final</mat-label><input matInput type="date" [(ngModel)]="dataFim" /></mat-form-field>
         <button mat-flat-button class="sge-btn-brand" [disabled]="carregando() || !idProduto() || !dataInicio() || !dataFim()" (click)="gerar()"><mat-icon>search</mat-icon> Gerar</button>
@@ -57,11 +54,11 @@ const fmtNum = (n: number) => Number(n).toLocaleString('pt-BR', { minimumFractio
     .rel { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
     .filtro { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; } .prod { min-width: 280px; }
     .grade { width: 100%; border-collapse: collapse; font-size: .85rem; }
-    .grade th, .grade td { text-align: left; padding: .25rem .6rem; border-bottom: 1px solid #edeef3; }
-    .grade th { font-size: .8rem; color: rgba(0,0,0,.72); font-weight: 600; background: #eef0f8; }
+    .grade th, .grade td { text-align: left; padding: .25rem .6rem; border-bottom: 1px solid var(--sge-border-subtle); }
+    .grade th { font-size: .8rem; color: var(--sge-text-secondary); font-weight: 600; background: var(--sge-table-head); }
     .grade th.n, .grade td.n { text-align: right; } .grade td.forte { font-weight: 600; }
-    .grade tbody tr:nth-child(even) { background: #f6f7fb; }
-    .vazio, .dica { color: rgba(0,0,0,.55); font-style: italic; }
+    .grade tbody tr:nth-child(even) { background: var(--sge-zebra); }
+    .vazio, .dica { color: var(--sge-text-muted); font-style: italic; }
   `],
 })
 export class EstoqueMovimentoComponent {

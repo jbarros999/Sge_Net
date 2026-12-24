@@ -95,24 +95,24 @@ import { SgePageHeaderComponent } from '../../shared/sge-page-header/sge-page-he
   styles: [`
     .ap { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
     .filtro { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
-    .periodo { font-size: .85rem; color: rgba(0,0,0,.6); margin: 0; }
+    .periodo { font-size: .85rem; color: var(--sge-text-secondary); margin: 0; }
     .bloco { border: 1px solid #e6e8f0; border-radius: 8px; padding: .75rem 1rem 1rem; }
-    .bloco h3 { margin: 0 0 .6rem; color: var(--sge-brand, #283593); font-size: 1rem; }
+    .bloco h3 { margin: 0 0 .6rem; color: var(--sge-brand); font-size: 1rem; }
     .grid { display: grid; grid-template-columns: 320px 1fr; gap: 1.25rem; align-items: start; }
     .resumo { display: flex; flex-direction: column; gap: .15rem; font-size: .85rem; }
     .resumo .lin { display: flex; justify-content: space-between; gap: 1rem; padding: .2rem 0; border-bottom: 1px dashed #eee; }
-    .resumo .lin.sub { color: rgba(0,0,0,.6); font-size: .8rem; }
+    .resumo .lin.sub { color: var(--sge-text-secondary); font-size: .8rem; }
     .resumo .lin.tot b { color: rgba(0,0,0,.85); }
     .resumo .lin.final { margin-top: .35rem; border: 0; border-radius: 6px; padding: .4rem .6rem; font-size: .95rem; }
     .resumo .lin.final.devedor { background: #fdecea; color: #b71c1c; }
     .resumo .lin.final.credor { background: #e8f5e9; color: #1b5e20; }
     .grade { width: 100%; border-collapse: collapse; font-size: .82rem; }
-    .grade th, .grade td { text-align: left; padding: .25rem .55rem; border-bottom: 1px solid #edeef3; }
-    .grade th { font-size: .78rem; color: rgba(0,0,0,.72); font-weight: 600; background: #eef0f8; }
+    .grade th, .grade td { text-align: left; padding: .25rem .55rem; border-bottom: 1px solid var(--sge-border-subtle); }
+    .grade th { font-size: .78rem; color: var(--sge-text-secondary); font-weight: 600; background: var(--sge-table-head); }
     .grade th.n, .grade td.n { text-align: right; }
-    .grade tbody tr:nth-child(even) { background: #f6f7fb; }
-    .grade td.forte { font-weight: 600; color: var(--sge-brand, #283593); }
-    .vazio, .dica { color: rgba(0,0,0,.55); font-style: italic; }
+    .grade tbody tr:nth-child(even) { background: var(--sge-zebra); }
+    .grade td.forte { font-weight: 600; color: var(--sge-brand); }
+    .vazio, .dica { color: var(--sge-text-muted); font-style: italic; }
     @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
     @media print { .no-print { display: none; } }
   `],

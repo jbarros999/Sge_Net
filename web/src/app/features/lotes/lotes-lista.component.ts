@@ -73,22 +73,22 @@ const ROTINA_LOTES = 125;
     }
   `,
   styles: [`
-    .det { margin-top: 1.25rem; border-top: 2px solid var(--sge-brand, #283593); padding-top: .75rem; }
+    .det { margin-top: 1.25rem; border-top: 2px solid var(--sge-brand); padding-top: .75rem; }
     .det__cab { display: flex; align-items: center; justify-content: space-between; }
-    .det__cab h3 { margin: 0; color: var(--sge-brand, #283593); }
-    .det__cont { color: rgba(0,0,0,.5); font-weight: 400; }
+    .det__cab h3 { margin: 0; color: var(--sge-brand); }
+    .det__cont { color: var(--sge-text-muted); font-weight: 400; }
     .det__acoes { display: flex; align-items: center; gap: .5rem; }
     .det__tab { width: 100%; border-collapse: collapse; margin-top: .5rem; font-size: .85rem; }
-    .det__tab th, .det__tab td { text-align: left; padding: .2rem .6rem; border-bottom: 1px solid #edeef3; }
-    .det__tab th { font-size: .8rem; color: rgba(0,0,0,.72); font-weight: 600; background: #eef0f8; }
+    .det__tab th, .det__tab td { text-align: left; padding: .2rem .6rem; border-bottom: 1px solid var(--sge-border-subtle); }
+    .det__tab th { font-size: .8rem; color: var(--sge-text-secondary); font-weight: 600; background: var(--sge-table-head); }
     .det__tab th.n, .det__tab td.n { text-align: right; }
     .det__ordem { border: 0; padding: 0; background: none; color: inherit; font: inherit; font-weight: inherit; cursor: pointer; }
     .det__tab tbody tr { cursor: pointer; }
-    .det__tab tbody tr:nth-child(even) { background: #f6f7fb; }
+    .det__tab tbody tr:nth-child(even) { background: var(--sge-zebra); }
     .det__tab tbody tr:hover { background: #e6e9f6; }
     .chip { padding: .15rem .55rem; border-radius: 12px; background: #eee; font-size: .78rem; font-weight: 600; }
     .chip--aberto { background: #e8f5e9; color: #2e7d32; }
-    .det__vazio { color: rgba(0,0,0,.55); font-style: italic; }
+    .det__vazio { color: var(--sge-text-muted); font-style: italic; }
   `],
 })
 export class LotesListaComponent {

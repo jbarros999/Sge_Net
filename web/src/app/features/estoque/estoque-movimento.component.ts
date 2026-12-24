@@ -8,8 +8,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
-import { MatSelectModule } from '@angular/material/select';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { SgeSelectBuscaComponent } from '../../shared/sge-select-busca/sge-select-busca.component';
 import { ItemLookup } from '../../core/models/item-lookup';
 import { AuthService } from '../../core/auth.service';
 import { LookupsService } from '../../core/lookups.service';
@@ -30,7 +30,7 @@ type Operacao = 'entrada' | 'saida' | 'quebra';
   imports: [
     FormsModule, DecimalPipe, DatePipe, SgePageHeaderComponent, SgeEnterNextDirective,
     MatButtonModule, MatIconModule, MatProgressBarModule,
-    MatFormFieldModule, MatSelectModule, MatInputModule, SgeDecimalInputDirective,
+    MatFormFieldModule, SgeSelectBuscaComponent, MatInputModule, SgeDecimalInputDirective,
   ],
   template: `
     <sge-page-header titulo="Movimento de estoque" icone="inventory_2" />
@@ -40,12 +40,7 @@ type Operacao = 'entrada' | 'saida' | 'quebra';
       @if (erros().length) { <div class="erros">@for (e of erros(); track e) { <p>{{ e }}</p> }</div> }
 
       <section class="cab">
-        <mat-form-field appearance="outline" class="c-prod">
-          <mat-label>Produto</mat-label>
-          <mat-select [ngModel]="idProduto()" (ngModelChange)="selecionarProduto($event)">
-            @for (p of produtos(); track p.id) { <mat-option [value]="p.id">{{ p.descricao }}</mat-option> }
-          </mat-select>
-        </mat-form-field>
+        <sge-select-busca class="c-prod" rotulo="Produto" [opcoes]="produtos()" [ngModel]="idProduto()" (ngModelChange)="selecionarProduto($event)" />
 
         @if (saldo(); as s) {
           <div class="saldo">
@@ -57,14 +52,7 @@ type Operacao = 'entrada' | 'saida' | 'quebra';
 
       @if (saldo()) {
         <section class="mov">
-          <mat-form-field appearance="outline" class="c-op">
-            <mat-label>Operação</mat-label>
-            <mat-select [(ngModel)]="operacao">
-              <mat-option value="entrada">Entrada</mat-option>
-              <mat-option value="saida">Saída</mat-option>
-              <mat-option value="quebra">Quebra</mat-option>
-            </mat-select>
-          </mat-form-field>
+          <sge-select-busca class="c-op" rotulo="Operação" [permitirLimpar]="false" [opcoes]="operacoesOpcoes" [(ngModel)]="operacao" />
 
           <mat-form-field appearance="outline" class="c-num">
             <mat-label>Quantidade</mat-label>
@@ -129,18 +117,18 @@ type Operacao = 'entrada' | 'saida' | 'quebra';
     .erros p { margin: .2rem 0; }
     .cab { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
     .c-prod { min-width: 22rem; flex: 1; }
-    .saldo { display: flex; gap: 2rem; padding: .5rem 1rem; background: #f6f7fb; border-radius: 8px; }
-    .saldo .rot { display: block; font-size: .75rem; color: rgba(0,0,0,.55); }
+    .saldo { display: flex; gap: 2rem; padding: .5rem 1rem; background: var(--sge-zebra); border-radius: 8px; }
+    .saldo .rot { display: block; font-size: .75rem; color: var(--sge-text-muted); }
     .saldo strong { font-size: 1.15rem; }
     .saldo .neg { color: #b71c1c; }
     .mov { display: flex; gap: 1rem; flex-wrap: wrap; align-items: baseline; }
     .c-op { width: 10rem; } .c-num { width: 12rem; } .c-doc { width: 12rem; } .c-just { flex: 1; min-width: 16rem; }
     .grade { width: 100%; border-collapse: collapse; font-size: .85rem; }
-    .grade th, .grade td { border: 1px solid #edeef3; padding: .25rem .5rem; }
-    .grade thead th { background: #eef0f8; font-weight: 600; text-align: left; }
-    .grade tbody tr:nth-child(even) { background: #f6f7fb; }
+    .grade th, .grade td { border: 1px solid var(--sge-border-subtle); padding: .25rem .5rem; }
+    .grade thead th { background: var(--sge-table-head); font-weight: 600; text-align: left; }
+    .grade tbody tr:nth-child(even) { background: var(--sge-zebra); }
     .grade .n { text-align: right; }
-    .vazio { color: rgba(0,0,0,.55); font-style: italic; }
+    .vazio { color: var(--sge-text-muted); font-style: italic; }
   `],
 })
 export class EstoqueMovimentoComponent {
@@ -154,6 +142,11 @@ export class EstoqueMovimentoComponent {
   protected readonly podeIncluir = this.auth.podeIncluir(this.rotina);
 
   readonly produtos = signal<ItemLookup[]>([]);
+  protected readonly operacoesOpcoes = [
+    { id: 'entrada', descricao: 'Entrada' },
+    { id: 'saida', descricao: 'Saída' },
+    { id: 'quebra', descricao: 'Quebra' },
+  ];
   readonly idProduto = signal<number | null>(null);
   readonly saldo = signal<SaldoProduto | null>(null);
   readonly movimentos = signal<MovimentoEstoqueItem[]>([]);

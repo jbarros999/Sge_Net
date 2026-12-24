@@ -6,8 +6,9 @@ import { MatDialogModule, MatDialogRef, MAT_DIALOG_DATA } from '@angular/materia
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
-import { MatSelectModule } from '@angular/material/select';
+import { SgeSelectBuscaComponent } from '../../shared/sge-select-busca/sge-select-busca.component';
 import { SgeDecimalInputDirective } from '../../shared/sge-decimal-input.directive';
+import { SgeEnterNextDirective } from '../../shared/sge-ficha/sge-enter-next.directive';
 import { ItemLookup } from '../../core/models/item-lookup';
 
 export interface BaixaDialogData {
@@ -25,18 +26,12 @@ export interface BaixaDialogData {
  */
 @Component({
   selector: 'app-baixa-dialog',
-  imports: [FormsModule, DecimalPipe, MatDialogModule, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, MatSelectModule, SgeDecimalInputDirective],
+  imports: [FormsModule, DecimalPipe, MatDialogModule, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, SgeSelectBuscaComponent, SgeDecimalInputDirective, SgeEnterNextDirective],
   template: `
     <h2 mat-dialog-title>Baixar parcela</h2>
-    <mat-dialog-content class="bx">
+    <mat-dialog-content class="bx" sgeEnterNext>
       <div class="row">
-        <mat-form-field appearance="outline" subscriptSizing="dynamic">
-          <mat-label>Forma de pagamento</mat-label>
-          <mat-select [(ngModel)]="idFormaPagto">
-            <mat-option [value]="0">—</mat-option>
-            @for (f of data.formas; track f.id) { <mat-option [value]="f.id">{{ f.descricao }}</mat-option> }
-          </mat-select>
-        </mat-form-field>
+        <sge-select-busca rotulo="Forma de pagamento" subscriptSizing="dynamic" [opcoes]="data.formas" [(ngModel)]="idFormaPagto" />
         <mat-form-field appearance="outline" subscriptSizing="dynamic">
           <mat-label>Data</mat-label>
           <input matInput type="date" [(ngModel)]="data_" />
@@ -45,13 +40,7 @@ export interface BaixaDialogData {
 
       @if (ehCheque()) {
         <div class="row">
-          <mat-form-field appearance="outline" subscriptSizing="dynamic">
-            <mat-label>Banco</mat-label>
-            <mat-select [(ngModel)]="idBanco">
-              <mat-option [value]="0">—</mat-option>
-              @for (b of data.bancos; track b.id) { <mat-option [value]="b.id">{{ b.descricao }}</mat-option> }
-            </mat-select>
-          </mat-form-field>
+          <sge-select-busca rotulo="Banco" subscriptSizing="dynamic" [opcoes]="data.bancos" [(ngModel)]="idBanco" />
           <mat-form-field appearance="outline" subscriptSizing="dynamic">
             <mat-label>Nº do cheque</mat-label>
             <input matInput [(ngModel)]="numeroCheque" />
@@ -93,28 +82,10 @@ export interface BaixaDialogData {
       <p class="recebido">Recebido (pago + desconto + devolução): <strong>{{ recebido() | number:'1.2-2' }}</strong>
         <span class="pend">· saldo da parcela: {{ data.valorPendente | number:'1.2-2' }}</span></p>
 
-      <mat-form-field appearance="outline" subscriptSizing="dynamic">
-        <mat-label>Transação contábil</mat-label>
-        <mat-select [(ngModel)]="idTransContabil">
-          <mat-option [value]="0">—</mat-option>
-          @for (t of data.transacoes; track t.id) { <mat-option [value]="t.id">{{ t.descricao }}</mat-option> }
-        </mat-select>
-      </mat-form-field>
+      <sge-select-busca rotulo="Transação contábil" subscriptSizing="dynamic" [opcoes]="data.transacoes" [(ngModel)]="idTransContabil" />
       <div class="row">
-        <mat-form-field appearance="outline" subscriptSizing="dynamic">
-          <mat-label>Conta débito</mat-label>
-          <mat-select [(ngModel)]="idContaDeb">
-            <mat-option [value]="0">—</mat-option>
-            @for (c of data.contas; track c.id) { <mat-option [value]="c.id">{{ c.descricao }}</mat-option> }
-          </mat-select>
-        </mat-form-field>
-        <mat-form-field appearance="outline" subscriptSizing="dynamic">
-          <mat-label>Conta crédito</mat-label>
-          <mat-select [(ngModel)]="idContaCred">
-            <mat-option [value]="0">—</mat-option>
-            @for (c of data.contas; track c.id) { <mat-option [value]="c.id">{{ c.descricao }}</mat-option> }
-          </mat-select>
-        </mat-form-field>
+        <sge-select-busca rotulo="Conta débito" subscriptSizing="dynamic" [opcoes]="data.contas" [(ngModel)]="idContaDeb" />
+        <sge-select-busca rotulo="Conta crédito" subscriptSizing="dynamic" [opcoes]="data.contas" [(ngModel)]="idContaCred" />
       </div>
 
       <mat-form-field appearance="outline" subscriptSizing="dynamic">
@@ -133,7 +104,7 @@ export interface BaixaDialogData {
     .bx { display: flex; flex-direction: column; gap: .6rem; min-width: min(460px, 88vw); padding-top: .5rem; }
     .row { display: flex; gap: .6rem; } .row > * { flex: 1; }
     .recebido { margin: .1rem 0; font-size: .9rem; }
-    .recebido .pend { color: rgba(0,0,0,.55); }
+    .recebido .pend { color: var(--sge-text-muted); }
   `],
 })
 export class BaixaDialogComponent {

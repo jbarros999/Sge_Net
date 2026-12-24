@@ -206,19 +206,19 @@ interface LinhaVencto {
     .ped__prod { flex: 1 1 320px; } .ped__qtd { width: 110px; }
     .ped__tab { width: 100%; border-collapse: collapse; margin-top: .5rem; }
     .ped__tab th, .ped__tab td { padding: .3rem .5rem; border-bottom: 1px solid #eee; font-size: .9rem; }
-    .ped__tab th { color: rgba(0,0,0,.6); font-size: .78rem; }
+    .ped__tab th { color: var(--sge-text-secondary); font-size: .78rem; }
     .ped__tab .r { text-align: right; }
     .ped__cel { width: 72px; text-align: right; border: 1px solid #ccc; border-radius: 4px; padding: 2px 4px; font: inherit; }
     .ped__cel-data { width: 140px; text-align: left; }
     .ped__venc { display: flex; flex-direction: column; gap: .5rem; }
     .ped__venc-cab { display: flex; align-items: center; gap: .75rem; }
-    .ped__venc-cab h3 { margin: 0; color: var(--sge-brand, #283593); }
+    .ped__venc-cab h3 { margin: 0; color: var(--sge-brand); }
     .ped__venc-soma { margin-left: auto; font-size: .9rem; }
     .ped__venc-dif { color: #b71c1c; font-weight: 600; }
-    .ped__vazio { text-align: center; color: rgba(0,0,0,.5); font-style: italic; }
+    .ped__vazio { text-align: center; color: var(--sge-text-muted); font-style: italic; }
     .ped__tot { display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; padding: .75rem 1rem;
-                background: #e8eaf6; border-radius: 8px; }
-    .ped__total { margin-left: auto; font-size: 1.05rem; color: #283593; }
+                background: var(--sge-brand-soft); border-radius: 8px; }
+    .ped__total { margin-left: auto; font-size: 1.05rem; color: var(--sge-brand); }
     .ped__acoes { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
     .ped__status { margin-right: .5rem; color: rgba(0,0,0,.7); }
   `],

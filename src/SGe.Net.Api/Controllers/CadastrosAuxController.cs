@@ -2,6 +2,7 @@ using System.Text.Json;
 using Microsoft.AspNetCore.Mvc;
 using SGe.Net.Api.Auth;
 using SGe.Net.Application.CadastrosAux;
+using SGe.Net.Application.Common;
 using SGe.Net.Domain.Common;
 
 namespace SGe.Net.Api.Controllers;
@@ -47,7 +48,10 @@ public sealed class CadastrosAuxController(ICadastroAuxRepository repositorio) :
     {
         var meta = CadastrosAuxRegistry.Resolver(slug);
         if (meta is null) return NotFound();
-        long id = await repositorio.CriarAsync(meta, ConverterValores(dados), ct);
+        var valores = ConverterValores(dados);
+        var erros = await repositorio.ValidarAsync(meta, null, valores, ct);
+        if (erros.Count > 0) throw new ValidacaoException(erros);
+        long id = await repositorio.CriarAsync(meta, valores, ct);
         var criado = await repositorio.ObterAsync(meta, id, ct);
         return CreatedAtAction(nameof(Obter), new { slug, id }, criado);
     }
@@ -58,7 +62,10 @@ public sealed class CadastrosAuxController(ICadastroAuxRepository repositorio) :
     {
         var meta = CadastrosAuxRegistry.Resolver(slug);
         if (meta is null) return NotFound();
-        bool ok = await repositorio.AtualizarAsync(meta, id, ConverterValores(dados), ct);
+        var valores = ConverterValores(dados);
+        var erros = await repositorio.ValidarAsync(meta, id, valores, ct);
+        if (erros.Count > 0) throw new ValidacaoException(erros);
+        bool ok = await repositorio.AtualizarAsync(meta, id, valores, ct);
         if (!ok) return NotFound();
         return Ok(await repositorio.ObterAsync(meta, id, ct));
     }

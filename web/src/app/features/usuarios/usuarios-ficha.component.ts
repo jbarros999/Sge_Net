@@ -1,14 +1,15 @@
-import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatSelectModule } from '@angular/material/select';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { SgeSelectBuscaComponent } from '../../shared/sge-select-busca/sge-select-busca.component';
 import { forkJoin } from 'rxjs';
 import { ItemLookup } from '../../core/models/item-lookup';
 import { AuthService } from '../../core/auth.service';
@@ -30,9 +31,9 @@ const STATUS_ATIVO = 81;
 @Component({
   selector: 'app-usuarios-ficha',
   imports: [
-    RouterLink, SgeFichaComponent, SgePageHeaderComponent,
+    RouterLink, FormsModule, SgeFichaComponent, SgePageHeaderComponent,
     MatIconModule, MatButtonModule, MatProgressBarModule, MatTooltipModule,
-    MatFormFieldModule, MatSelectModule,
+    MatFormFieldModule, SgeSelectBuscaComponent,
   ],
   template: `
     <sge-page-header [titulo]="modo() === 'novo' ? 'Novo usuário' : 'Usuário'" icone="manage_accounts">
@@ -63,18 +64,13 @@ const STATUS_ATIVO = 81;
             }
           </sge-ficha>
           @if (modo() === 'edicao' && auth.acessoTotal()) {
-            <mat-form-field appearance="outline">
-              <mat-label>Empresa</mat-label>
-              <mat-select [value]="empresaAtual()" [disabled]="salvandoEmpresa()"
-                          (selectionChange)="definirEmpresa($event.value)">
-                @if (empresaAtual() === 0) {
-                  <mat-option [value]="0" disabled>Selecione uma empresa</mat-option>
-                }
-                @for (empresa of empresas(); track empresa.id) {
-                  <mat-option [value]="empresa.id">{{ empresa.razaoSocial }}</mat-option>
-                }
-              </mat-select>
-            </mat-form-field>
+            <sge-select-busca rotulo="Empresa"
+                              placeholder="Selecione uma empresa"
+                              [permitirLimpar]="false"
+                              [opcoes]="empresasOpcoes()"
+                              [disabled]="salvandoEmpresa()"
+                              [ngModel]="empresaAtual()"
+                              (ngModelChange)="definirEmpresa($event)" />
           }
           @if (modo() === 'edicao' && !auth.acessoTotal()) {
             <p class="ficha-page__dica">Empresa: {{ empresaNome() }}</p>
@@ -88,7 +84,7 @@ const STATUS_ATIVO = 81;
   `,
   styles: [`
     .ficha-page { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
-    .ficha-page__dica { color: rgba(0,0,0,.6); font-size: .85rem; margin: 0; }
+    .ficha-page__dica { color: var(--sge-text-secondary); font-size: .85rem; margin: 0; }
   `],
 })
 export class UsuariosFichaComponent {
@@ -116,6 +112,8 @@ export class UsuariosFichaComponent {
   readonly empresaAtual = signal<number>(0);
   readonly empresaNome = signal('');
   readonly empresas = signal<EmpresaLoginOpcao[]>([]);
+  readonly empresasOpcoes = computed(() =>
+    this.empresas().map((e) => ({ id: e.id, descricao: e.razaoSocial })));
   readonly salvandoEmpresa = signal(false);
   readonly carregando = signal(false);
   readonly salvando = signal(false);

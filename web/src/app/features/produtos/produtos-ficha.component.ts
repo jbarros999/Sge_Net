@@ -238,6 +238,8 @@ export class ProdutosFichaComponent {
       campos: [
         { campo: 'codigo', rotulo: 'Código (auto se vazio)' },
         { campo: 'idStatus', rotulo: 'Status', tipo: 'select', opcoes: lk.status },
+        {campo: 'ehProdutoAcabado', rotulo: 'Produto acabado', tipo: 'booleano', largura: 1 },
+        {campo: 'ehMateriaPrima', rotulo: 'Matéria-prima', tipo: 'booleano', largura: 1 },
         { campo: 'descricaoEstoque', rotulo: 'Descrição (estoque)', largura: 4 },
         { campo: 'descricaoNotaFiscal', rotulo: 'Descrição (nota fiscal)', largura: 4 },
         { campo: 'codigoBarras', rotulo: 'Cód. barras' },

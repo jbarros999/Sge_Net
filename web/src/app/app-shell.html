@@ -26,7 +26,7 @@
     </mat-nav-list>
     <mat-accordion class="menu__acc" multi>
       @for (grupo of grupos(); track grupo.titulo) {
-        <mat-expansion-panel class="menu__panel" [expanded]="true">
+        <mat-expansion-panel class="menu__panel" [expanded]="grupoExpandido(grupo)">
           <mat-expansion-panel-header>
             <mat-panel-title>{{ grupo.titulo }}</mat-panel-title>
           </mat-expansion-panel-header>

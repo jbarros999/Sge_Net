@@ -5,8 +5,9 @@ import { MatDialogModule, MatDialogRef, MAT_DIALOG_DATA } from '@angular/materia
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
-import { MatSelectModule } from '@angular/material/select';
+import { SgeSelectBuscaComponent } from '../../shared/sge-select-busca/sge-select-busca.component';
 import { SgeDecimalInputDirective } from '../../shared/sge-decimal-input.directive';
+import { SgeEnterNextDirective } from '../../shared/sge-ficha/sge-enter-next.directive';
 
 export interface NotaRefDialogData { numeroOriginal: number; }
 
@@ -17,18 +18,11 @@ export interface NotaRefDialogData { numeroOriginal: number; }
  */
 @Component({
   selector: 'app-nota-referenciada-dialog',
-  imports: [FormsModule, MatDialogModule, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, MatSelectModule, SgeDecimalInputDirective],
+  imports: [FormsModule, MatDialogModule, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, SgeSelectBuscaComponent, SgeDecimalInputDirective, SgeEnterNextDirective],
   template: `
     <h2 mat-dialog-title>Nota referenciada — sobre a NF nº {{ data.numeroOriginal }}</h2>
-    <mat-dialog-content class="nr">
-      <mat-form-field appearance="outline" subscriptSizing="dynamic">
-        <mat-label>Tipo</mat-label>
-        <mat-select [(ngModel)]="tipo">
-          <mat-option value="complementar">Complementar (valor/imposto)</mat-option>
-          <mat-option value="ajuste">Ajuste (sem produtos)</mat-option>
-          <mat-option value="devolucao">Devolução (reverte estoque + financeiro)</mat-option>
-        </mat-select>
-      </mat-form-field>
+    <mat-dialog-content class="nr" sgeEnterNext>
+      <sge-select-busca rotulo="Tipo" subscriptSizing="dynamic" [permitirLimpar]="false" [opcoes]="tiposOpcoes" [(ngModel)]="tipo" />
 
       @if (tipo() !== 'devolucao') {
         <mat-form-field appearance="outline" subscriptSizing="dynamic">
@@ -57,12 +51,18 @@ export interface NotaRefDialogData { numeroOriginal: number; }
   `,
   styles: [`
     .nr { display: flex; flex-direction: column; gap: .6rem; min-width: min(440px, 88vw); padding-top: .5rem; }
-    .dica { margin: 0; font-size: .82rem; color: rgba(0,0,0,.6); }
+    .dica { margin: 0; font-size: .82rem; color: var(--sge-text-secondary); }
   `],
 })
 export class NotaReferenciadaDialogComponent {
   protected readonly data = inject<NotaRefDialogData>(MAT_DIALOG_DATA);
   private readonly dialogRef = inject(MatDialogRef<NotaReferenciadaDialogComponent>);
+
+  protected readonly tiposOpcoes = [
+    { id: 'complementar', descricao: 'Complementar (valor/imposto)' },
+    { id: 'ajuste', descricao: 'Ajuste (sem produtos)' },
+    { id: 'devolucao', descricao: 'Devolução (reverte estoque + financeiro)' },
+  ];
 
   readonly tipo = signal('complementar');
   readonly valor = signal<number | null>(null);

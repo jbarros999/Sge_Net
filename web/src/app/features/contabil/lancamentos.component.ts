@@ -6,32 +6,29 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
-import { MatSelectModule } from '@angular/material/select';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { SgeSelectBuscaComponent } from '../../shared/sge-select-busca/sge-select-busca.component';
 import { ContabilService, LanctoContabil } from '../../core/contabil.service';
 import { LookupsService } from '../../core/lookups.service';
 import { ItemLookup } from '../../core/models/item-lookup';
 import { SgePageHeaderComponent } from '../../shared/sge-page-header/sge-page-header.component';
 import { SgeDecimalInputDirective } from '../../shared/sge-decimal-input.directive';
+import { SgeEnterNextDirective } from '../../shared/sge-ficha/sge-enter-next.directive';
 
 /** Lançamentos contábeis manuais (arq_lancto): partida dobrada simples (1 débito × 1 crédito). */
 @Component({
   selector: 'app-lancamentos',
   imports: [
     FormsModule, CurrencyPipe, DatePipe, SgePageHeaderComponent,
-    MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, MatSelectModule, SgeDecimalInputDirective,
+    MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, SgeSelectBuscaComponent, SgeDecimalInputDirective, SgeEnterNextDirective,
   ],
   template: `
     <sge-page-header titulo="Lançamentos Contábeis" icone="post_add" />
 
-    <div class="lc">
+    <div class="lc" sgeEnterNext>
       <section class="novo">
-        <mat-form-field appearance="outline" class="g2"><mat-label>Conta débito</mat-label>
-          <mat-select [(ngModel)]="deb"><mat-option [value]="0">—</mat-option>
-            @for (c of contas(); track c.id) { <mat-option [value]="c.id">{{ c.descricao }}</mat-option> }</mat-select></mat-form-field>
-        <mat-form-field appearance="outline" class="g2"><mat-label>Conta crédito</mat-label>
-          <mat-select [(ngModel)]="cred"><mat-option [value]="0">—</mat-option>
-            @for (c of contas(); track c.id) { <mat-option [value]="c.id">{{ c.descricao }}</mat-option> }</mat-select></mat-form-field>
+        <sge-select-busca class="g2" rotulo="Conta débito" [opcoes]="contas()" [(ngModel)]="deb" />
+        <sge-select-busca class="g2" rotulo="Conta crédito" [opcoes]="contas()" [(ngModel)]="cred" />
         <mat-form-field appearance="outline"><mat-label>Valor</mat-label>
           <input matInput type="text" inputmode="decimal" sgeDecimalInput [(ngModel)]="valor" /></mat-form-field>
         <mat-form-field appearance="outline"><mat-label>Data</mat-label>
@@ -71,15 +68,15 @@ import { SgeDecimalInputDirective } from '../../shared/sge-decimal-input.directi
   `,
   styles: [`
     .lc { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
-    .novo { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; padding: .6rem; border: 1px solid #edeef3; border-radius: 6px; }
-    .novo > mat-form-field { flex: 1; min-width: 130px; } .novo .g2 { flex: 2; min-width: 200px; }
+    .novo { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; padding: .6rem; border: 1px solid var(--sge-border-subtle); border-radius: 6px; }
+    .novo > mat-form-field, .novo > sge-select-busca { flex: 1; min-width: 130px; } .novo .g2 { flex: 2; min-width: 200px; }
     .filtro { display: flex; gap: .6rem; align-items: center; }
     .grade { width: 100%; border-collapse: collapse; font-size: .85rem; }
-    .grade th, .grade td { text-align: left; padding: .25rem .6rem; border-bottom: 1px solid #edeef3; }
-    .grade th { font-size: .8rem; color: rgba(0,0,0,.72); font-weight: 600; background: #eef0f8; }
+    .grade th, .grade td { text-align: left; padding: .25rem .6rem; border-bottom: 1px solid var(--sge-border-subtle); }
+    .grade th { font-size: .8rem; color: var(--sge-text-secondary); font-weight: 600; background: var(--sge-table-head); }
     .grade th.n, .grade td.n { text-align: right; }
-    .grade tbody tr:nth-child(even) { background: #f6f7fb; }
-    .vazio { color: rgba(0,0,0,.55); font-style: italic; }
+    .grade tbody tr:nth-child(even) { background: var(--sge-zebra); }
+    .vazio { color: var(--sge-text-muted); font-style: italic; }
   `],
 })
 export class LancamentosComponent {
@@ -96,7 +93,7 @@ export class LancamentosComponent {
   readonly lancamentos = signal<LanctoContabil[]>([]);
 
   constructor() {
-    this.lookups.contasContabeis().pipe(takeUntilDestroyed(this.destroyRef)).subscribe((c) => this.contas.set(c));
+    this.lookups.contasContabeis(true).pipe(takeUntilDestroyed(this.destroyRef)).subscribe((c) => this.contas.set(c));
     this.buscar();
   }
 

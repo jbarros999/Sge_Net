@@ -143,6 +143,8 @@ export class CadastroFichaComponent {
       rotinas: this.lookups.rotinas(),
       status: this.lookups.status(),
       'contas-contabeis': this.lookups.contasContabeis(),
+      'contas-analiticas': this.lookups.contasContabeis(true),
+      'contas-referenciais': this.lookups.contasReferenciais(),
     };
     const pedido: Record<string, Observable<ItemLookup[]>> = {};
     for (const k of chaves) if (fontes[k]) pedido[k] = fontes[k];

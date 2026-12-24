@@ -8,8 +8,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
-import { MatSelectModule } from '@angular/material/select';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { SgeSelectBuscaComponent } from '../../shared/sge-select-busca/sge-select-busca.component';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { ItemLookup } from '../../core/models/item-lookup';
 import { ItemPreco } from '../../core/models/tabela-preco';
@@ -30,7 +30,7 @@ import { SgeDecimalInputDirective } from '../../shared/sge-decimal-input.directi
   imports: [
     RouterLink, FormsModule, SgePageHeaderComponent, SgeEnterNextDirective,
     MatButtonModule, MatIconModule, MatProgressBarModule, MatTooltipModule,
-    MatFormFieldModule, MatSelectModule, MatInputModule, SgeDecimalInputDirective,
+    MatFormFieldModule, SgeSelectBuscaComponent, MatInputModule, SgeDecimalInputDirective,
   ],
   template: `
     <sge-page-header [titulo]="modo() === 'novo' ? 'Nova tabela de preço' : 'Tabela de preço'" icone="sell">
@@ -58,12 +58,7 @@ import { SgeDecimalInputDirective } from '../../shared/sge-decimal-input.directi
         <div class="itens__cab">
           <h3>Produtos / Preços <span class="hint">({{ itens().length }})</span></h3>
           <div class="itens__acoes">
-            <mat-form-field appearance="outline" class="c-cat">
-              <mat-label>Categoria (filtro)</mat-label>
-              <mat-select [(ngModel)]="idCategoria">
-                @for (c of categorias(); track c.id) { <mat-option [value]="c.id">{{ c.descricao }}</mat-option> }
-              </mat-select>
-            </mat-form-field>
+            <sge-select-busca class="c-cat" rotulo="Categoria (filtro)" [opcoes]="categorias()" [(ngModel)]="idCategoria" />
             <button mat-stroked-button class="sge-btn-brand-contrast" [disabled]="!idCategoria()" (click)="carregarProdutos()">
               <mat-icon>download</mat-icon> Carregar produtos
             </button>
@@ -110,26 +105,26 @@ import { SgeDecimalInputDirective } from '../../shared/sge-decimal-input.directi
   styles: [`
     .ficha-page { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
     .ficha-page__acoes { display: flex; gap: .5rem; flex-wrap: wrap; }
-    .erros { background: #fdecea; border: 1px solid #f5c6cb; border-radius: 6px; padding: .5rem 1rem; color: #842029; }
+    .erros { background: #fdecea; border: 1px solid #f5c6cb; border-radius: var(--sge-radius-sm); padding: .5rem 1rem; color: #842029; }
     .erros p { margin: .15rem 0; }
     .cab { display: grid; grid-template-columns: 130px minmax(220px, 1fr) 140px 140px 140px; gap: .25rem .75rem; align-items: start; }
     .cab mat-form-field { width: 100%; }
     @media (max-width: 900px) { .cab { grid-template-columns: 1fr 1fr; } }
     .c-cat { width: 240px; }
     .itens__cab { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-    .itens__cab h3 { margin: 0; color: var(--sge-brand, #283593); }
-    .hint { font-weight: 400; color: rgba(0,0,0,.5); }
+    .itens__cab h3 { margin: 0; color: var(--sge-brand); }
+    .hint { font-weight: 400; color: var(--sge-text-muted); }
     .itens__acoes { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
     .grade { width: 100%; border-collapse: collapse; font-size: .85rem; }
-    .grade th, .grade td { text-align: left; padding: .1rem .4rem; border-bottom: 1px solid #edeef3; }
-    .grade th { font-size: .8rem; color: rgba(0,0,0,.72); font-weight: 600; background: #eef0f8; }
+    .grade th, .grade td { text-align: left; padding: .1rem .4rem; border-bottom: 1px solid var(--sge-border-subtle); }
+    .grade th { font-size: .8rem; color: var(--sge-text-secondary); font-weight: 600; background: var(--sge-table-head); }
     .grade th.n, .grade td.n { text-align: right; } .grade th.a, .grade td.a { width: 48px; text-align: right; }
     .grade td.n { width: 110px; } .grade th.a, .grade td.a { text-align: center; }
-    .grade tbody tr:nth-child(even) { background: #f6f7fb; }
+    .grade tbody tr:nth-child(even) { background: var(--sge-zebra); }
     .cel { width: 100px; text-align: right; border: 1px solid #cfd2e0; border-radius: 4px; padding: 2px 5px; font: inherit; }
-    .cel:focus { outline: 2px solid var(--sge-brand, #283593); outline-offset: -1px; }
+    .cel:focus { outline: 2px solid var(--sge-brand); outline-offset: -1px; }
     .grade .a button.mat-mdc-icon-button { width: 30px; height: 30px; padding: 3px; }
-    .vazio { color: rgba(0,0,0,.55); font-style: italic; }
+    .vazio { color: var(--sge-text-muted); font-style: italic; }
   `],
 })
 export class TabelasPrecoFichaComponent {

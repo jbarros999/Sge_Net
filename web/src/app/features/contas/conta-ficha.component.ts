@@ -101,15 +101,15 @@ import { BaixaDialogComponent, BaixaDialogData } from './baixa-dialog.component'
     .cta { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
     .cta__acoes { display: flex; gap: .5rem; flex-wrap: wrap; }
     .cta__cab { display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: center; padding: .75rem 1rem;
-                background: #e8eaf6; border-radius: 8px; }
-    .cta__status { margin-left: auto; font-weight: 600; color: #283593; }
+                background: var(--sge-brand-soft); border-radius: 8px; }
+    .cta__status { margin-left: auto; font-weight: 600; color: var(--sge-brand); }
     .cta__tab { width: 100%; border-collapse: collapse; font-size: .85rem; }
-    .cta__tab th, .cta__tab td { padding: .2rem .6rem; border-bottom: 1px solid #edeef3; }
-    .cta__tab th { color: rgba(0,0,0,.72); font-size: .78rem; font-weight: 600; background: #eef0f8; }
-    .cta__tab tbody tr:nth-child(even) { background: #f6f7fb; }
+    .cta__tab th, .cta__tab td { padding: .2rem .6rem; border-bottom: 1px solid var(--sge-border-subtle); }
+    .cta__tab th { color: var(--sge-text-secondary); font-size: .78rem; font-weight: 600; background: var(--sge-table-head); }
+    .cta__tab tbody tr:nth-child(even) { background: var(--sge-zebra); }
     .cta__tab .r { text-align: right; }
-    .cta__paga td { color: rgba(0,0,0,.55); }
-    .cta__baixa td { background: #fafbff; font-size: .8rem; color: rgba(0,0,0,.6); padding-top: 0; padding-bottom: 0; }
+    .cta__paga td { color: var(--sge-text-muted); }
+    .cta__baixa td { background: #fafbff; font-size: .8rem; color: var(--sge-text-secondary); padding-top: 0; padding-bottom: 0; }
     .cta__baixa .mat-mdc-icon-button { width: 30px; height: 30px; padding: 3px; --mdc-icon-button-state-layer-size: 30px; }
   `],
 })
@@ -137,7 +137,7 @@ export class ContaFichaComponent {
   constructor() {
     this.lookups.formasPagamento().pipe(takeUntilDestroyed(this.destroyRef)).subscribe((f) => this.formas.set(f));
     this.lookups.transacoesContabeis().pipe(takeUntilDestroyed(this.destroyRef)).subscribe((t) => this.transacoesLk.set(t));
-    this.lookups.contasContabeis().pipe(takeUntilDestroyed(this.destroyRef)).subscribe((c) => this.contasLk.set(c));
+    this.lookups.contasContabeis(true).pipe(takeUntilDestroyed(this.destroyRef)).subscribe((c) => this.contasLk.set(c));
     this.lookups.bancos().pipe(takeUntilDestroyed(this.destroyRef)).subscribe((b) => this.bancosLk.set(b));
     this.rota.paramMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((pm) => {
       const id = Number(pm.get('id'));

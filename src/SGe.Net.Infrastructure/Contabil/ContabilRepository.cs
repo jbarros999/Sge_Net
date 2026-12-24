@@ -185,4 +185,14 @@ public sealed class ContabilRepository(string connectionString, ContabilOptions 
         }
         return lista;
     }
+
+    public async Task<IReadOnlyDictionary<int, int>> ObterNaturezasContasAsync(IReadOnlyCollection<int> ids, CancellationToken ct = default)
+    {
+        if (ids.Count == 0) return new Dictionary<int, int>();
+        await using var cnn = new MySqlConnection(connectionString);
+        var rows = await cnn.QueryAsync<(int IdConta, int IdNatureza)>(new CommandDefinition(
+            "SELECT idConta AS IdConta, idNatureza AS IdNatureza FROM cad_contas WHERE idConta IN @ids",
+            new { ids }, cancellationToken: ct));
+        return rows.ToDictionary(r => r.IdConta, r => r.IdNatureza);
+    }
 }

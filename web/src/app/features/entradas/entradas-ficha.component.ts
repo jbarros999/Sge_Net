@@ -10,8 +10,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
-import { MatSelectModule } from '@angular/material/select';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { SgeSelectBuscaComponent } from '../../shared/sge-select-busca/sge-select-busca.component';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { ItemLookup } from '../../core/models/item-lookup';
 import { EntradaDetalhe, EntradasService } from '../../core/entradas.service';
@@ -32,7 +32,7 @@ interface LinhaVencto { parcela: number; dataVencto: string; valor: number; }
   selector: 'app-entradas-ficha',
   imports: [
     RouterLink, FormsModule, DecimalPipe, SgePageHeaderComponent, SgeEnterNextDirective,
-    MatButtonModule, MatIconModule, MatProgressBarModule, MatTooltipModule, MatFormFieldModule, MatSelectModule, MatInputModule,
+    MatButtonModule, MatIconModule, MatProgressBarModule, MatTooltipModule, MatFormFieldModule, SgeSelectBuscaComponent, MatInputModule,
     SgeDecimalInputDirective,
   ],
   template: `
@@ -48,14 +48,8 @@ interface LinhaVencto { parcela: number; dataVencto: string; valor: number; }
       }
 
       <section class="cab">
-        <mat-form-field appearance="outline" class="c-forn"><mat-label>Fornecedor</mat-label>
-          <mat-select [(ngModel)]="idFornecedor" [disabled]="!editavel()">
-            @for (f of fornecedores(); track f.id) { <mat-option [value]="f.id">{{ f.descricao }}</mat-option> }
-          </mat-select></mat-form-field>
-        <mat-form-field appearance="outline" class="c-nat"><mat-label>Natureza</mat-label>
-          <mat-select [(ngModel)]="idNatureza" [disabled]="!editavel()">
-            @for (n of naturezas(); track n.id) { <mat-option [value]="n.id">{{ n.descricao }}</mat-option> }
-          </mat-select></mat-form-field>
+        <sge-select-busca class="c-forn" rotulo="Fornecedor" [opcoes]="fornecedores()" [(ngModel)]="idFornecedor" [disabled]="!editavel()" />
+        <sge-select-busca class="c-nat" rotulo="Natureza" [opcoes]="naturezas()" [(ngModel)]="idNatureza" [disabled]="!editavel()" />
         <mat-form-field appearance="outline" class="c-sm"><mat-label>Documento (nº)</mat-label>
           <input matInput type="number" [(ngModel)]="docto" [disabled]="!editavel()" /></mat-form-field>
         <mat-form-field appearance="outline" class="c-data"><mat-label>Data</mat-label>
@@ -87,8 +81,22 @@ interface LinhaVencto { parcela: number; dataVencto: string; valor: number; }
             <tbody>
               @for (it of itens(); track $index; let i = $index) {
                 <tr>
-                  <td class="prod"><select class="celsel" [ngModel]="it.idProduto" (ngModelChange)="setItem(i,'idProduto',$event)" [disabled]="!editavel()"><option [ngValue]="0">— produto —</option>@for (p of produtos(); track p.id) { <option [ngValue]="p.id">{{ p.descricao }}</option> }</select></td>
-                  <td class="un"><select class="celsel celsel--un" [ngModel]="it.idUnidade" (ngModelChange)="setItem(i,'idUnidade',$event)" [disabled]="!editavel()"><option [ngValue]="0">—</option>@for (u of unidades(); track u.id) { <option [ngValue]="u.id">{{ u.descricao }}</option> }</select></td>
+                  <td class="prod">
+                    <sge-select-busca [compacto]="true"
+                                      placeholder="— produto —"
+                                      [opcoes]="produtos()"
+                                      [ngModel]="it.idProduto"
+                                      (ngModelChange)="setItem(i,'idProduto',$event)"
+                                      [disabled]="!editavel()" />
+                  </td>
+                  <td class="un">
+                    <sge-select-busca [compacto]="true"
+                                      placeholder="—"
+                                      [opcoes]="unidades()"
+                                      [ngModel]="it.idUnidade"
+                                      (ngModelChange)="setItem(i,'idUnidade',$event)"
+                                      [disabled]="!editavel()" />
+                  </td>
                   <td class="n"><input class="cel" type="text" inputmode="decimal" sgeDecimalInput [ngModel]="it.quantidade" (ngModelChange)="setItem(i,'quantidade',$event)" [disabled]="!editavel()" /></td>
                   <td class="n"><input class="cel" type="text" inputmode="decimal" sgeDecimalInput [ngModel]="it.precoUnitario" (ngModelChange)="setItem(i,'precoUnitario',$event)" [disabled]="!editavel()" /></td>
                   <td class="n"><input class="cel" type="text" inputmode="decimal" sgeDecimalInput [ngModel]="it.desconto" (ngModelChange)="setItem(i,'desconto',$event)" [disabled]="!editavel()" /></td>
@@ -143,27 +151,27 @@ interface LinhaVencto { parcela: number; dataVencto: string; valor: number; }
   styles: [`
     .ficha-page { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
     .ficha-page__acoes { display: flex; gap: .5rem; flex-wrap: wrap; }
-    .erros { background: #fdecea; border: 1px solid #f5c6cb; border-radius: 6px; padding: .5rem 1rem; color: #842029; }
+    .erros { background: #fdecea; border: 1px solid #f5c6cb; border-radius: var(--sge-radius-sm); padding: .5rem 1rem; color: #842029; }
     .bloqueio { display: flex; align-items: center; gap: .4rem; margin: 0; padding: .5rem .8rem; background: #fff4e5; border: 1px solid #ffd9a0; border-radius: 6px; color: #8a5300; font-size: .85rem; }
     .bloqueio mat-icon { font-size: 18px; width: 18px; height: 18px; }
     .cab { display: flex; flex-wrap: wrap; gap: .25rem .75rem; align-items: start; }
     .c-forn { flex: 1 1 260px; } .c-nat { flex: 1 1 220px; } .c-sm { width: 110px; } .c-data { width: 150px; } .c-obs { flex: 1 1 240px; }
     .cab mat-form-field { margin: 0; }
     .bloco__cab { display: flex; align-items: center; justify-content: space-between; margin-bottom: .25rem; }
-    .bloco__cab h3 { margin: 0; color: var(--sge-brand, #283593); }
+    .bloco__cab h3 { margin: 0; color: var(--sge-brand); }
     .grade { width: 100%; border-collapse: collapse; font-size: .85rem; }
-    .grade th, .grade td { text-align: left; padding: .15rem .4rem; border-bottom: 1px solid #edeef3; vertical-align: middle; }
-    .grade th { font-size: .75rem; color: rgba(0,0,0,.72); font-weight: 600; background: #eef0f8; }
+    .grade th, .grade td { text-align: left; padding: .15rem .4rem; border-bottom: 1px solid var(--sge-border-subtle); vertical-align: middle; }
+    .grade th { font-size: .75rem; color: var(--sge-text-secondary); font-weight: 600; background: var(--sge-table-head); }
     .grade th.n, .grade td.n { text-align: right; } .grade th.a, .grade td.a { width: 44px; text-align: center; }
-    .grade td.prod { min-width: 200px; } .grade td.un { width: 90px; } .grade td.n { width: 88px; } .grade td.total { font-weight: 600; }
-    .grade tbody tr:nth-child(even) { background: #f6f7fb; } .grade tfoot td { font-weight: 600; border-top: 2px solid #dfe1ee; }
+    .grade td.prod { min-width: 220px; } .grade td.un { width: 120px; } .grade td.n { width: 88px; } .grade td.total { font-weight: 600; }
+    .grade tbody tr:nth-child(even) { background: var(--sge-zebra); } .grade tfoot td { font-weight: 600; border-top: 2px solid var(--sge-border); }
     .cel { width: 80px; text-align: right; border: 1px solid #cfd2e0; border-radius: 4px; padding: 2px 5px; font: inherit; }
     .cel--data { width: 130px; text-align: left; }
     .celsel { width: 100%; border: 1px solid #cfd2e0; border-radius: 4px; padding: 2px 4px; font: inherit; background: #fff; } .celsel--un { width: 80px; }
-    .cel:focus, .celsel:focus { outline: 2px solid var(--sge-brand, #283593); outline-offset: -1px; }
+    .cel:focus, .celsel:focus { outline: 2px solid var(--sge-brand); outline-offset: -1px; }
     .grade .a button.mat-mdc-icon-button { width: 30px; height: 30px; padding: 3px; }
-    .totped { margin: .25rem 0 0; } .totped b { color: var(--sge-brand, #283593); }
-    .hint { color: rgba(0,0,0,.5); font-size: .8rem; } .vazio { color: rgba(0,0,0,.55); font-style: italic; }
+    .totped { margin: .25rem 0 0; } .totped b { color: var(--sge-brand); }
+    .hint { color: var(--sge-text-muted); font-size: .8rem; } .vazio { color: var(--sge-text-muted); font-style: italic; }
   `],
 })
 export class EntradasFichaComponent {

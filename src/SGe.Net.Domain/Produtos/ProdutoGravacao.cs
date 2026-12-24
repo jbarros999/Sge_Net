@@ -70,6 +70,9 @@ public sealed record ProdutoGravacao
     public decimal Altura { get; init; }
     public decimal Comprimento { get; init; }
 
+    public bool EhProdutoAcabado { get; init; } = false;
+    public bool EhMateriaPrima { get; init; } = false;
+
     /// <summary>idStatus de "Ativo" na rotina de Produtos (sge_select). Soft-delete usa <see cref="StatusInativo"/>.</summary>
     public const int StatusAtivo = 73;
 

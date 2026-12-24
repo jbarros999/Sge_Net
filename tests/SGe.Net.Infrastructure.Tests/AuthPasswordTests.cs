@@ -142,5 +142,15 @@ public sealed class AuthPasswordTests
 
         public Task<bool> LoginExisteAsync(string login, int? idExcluir = null, CancellationToken ct = default) =>
             throw new NotImplementedException();
+
+        public Task<PagedResult<UsuarioListItem>> ListarSemEmpresaAsync(UsuarioFiltro filtro, CancellationToken ct = default)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<UsuarioDetalhe?> ObterSemEmpresaAsync(int id, CancellationToken ct = default)
+        {
+            throw new NotImplementedException();
+        }
     }
 }
